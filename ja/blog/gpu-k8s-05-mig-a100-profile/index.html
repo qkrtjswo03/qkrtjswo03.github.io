@@ -1,0 +1,627 @@
+<!DOCTYPE html><html lang="ja" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+  /* 스플래시 스크립트보다 먼저 칠해, 본문이 한 프레임도 비치지 않게 한다. 사이트 기본 배경과 같다. */
+  html { background: #050b1f; }
+</style><script>
+  (function () {
+    try {
+      var KEY = 'sunjae-web-splash';
+      if (sessionStorage.getItem(KEY) === '1') return;
+      if (window.matchMedia('(display-mode: standalone)').matches) return;
+      if (typeof navigator.standalone === 'boolean' && navigator.standalone) return;
+      var ua = navigator.userAgent || '';
+      if (/bot|crawler|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link preview|linkedinbot|pinterest|redditbot|whatsapp|telegram|discordbot|applebot|googlebot|yandex|baidu|duckduck|semrush|ahrefs|mj12|bytespider/i.test(ua)) {
+        return;
+      }
+
+      sessionStorage.setItem(KEY, '1');
+
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var MIN_VISIBLE_MS = 1100;
+      var FADE_MS = 280;
+      var FORCE_MS = 1500;
+
+      var css =
+        '#sunjae-web-splash{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;margin:0;padding:1.25rem;background:#050b1f;color:#e7eefc;opacity:1;pointer-events:none;}' +
+        '#sunjae-web-splash .ws-inner{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;}' +
+        '#sunjae-web-splash .ws-icon{display:block;width:192px;height:192px;border:0;}' +
+        '#sunjae-web-splash .ws-title{margin:0;font:500 1.35rem/1.25 ui-sans-serif,system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:.01em;color:#e7eefc;}' +
+        (reduce ? '' : '#sunjae-web-splash.is-fading{opacity:0;transition:opacity .28s ease;}');
+
+      var style = document.createElement('style');
+      style.id = 'sunjae-web-splash-style';
+      style.textContent = css;
+
+      var el = document.createElement('div');
+      el.id = 'sunjae-web-splash';
+      el.setAttribute('aria-hidden', 'true');
+      el.innerHTML =
+        '<div class="ws-inner">' +
+        '<img class="ws-icon" src="/icons/icon-512.png" width="192" height="192" alt="" fetchpriority="low" decoding="async" />' +
+        '<p class="ws-title">SunJae.Log</p>' +
+        '</div>';
+
+      document.documentElement.appendChild(style);
+      document.documentElement.appendChild(el);
+
+      var gone = false;
+      var dismissing = false;
+
+      function finish() {
+        if (gone) return;
+        gone = true;
+        if (el.parentNode) el.parentNode.removeChild(el);
+        if (style.parentNode) style.parentNode.removeChild(style);
+        document.dispatchEvent(new CustomEvent('sunjae:web-splash-done'));
+      }
+
+      function dismiss() {
+        if (gone || dismissing) return;
+        dismissing = true;
+        if (reduce) {
+          finish();
+          return;
+        }
+        el.classList.add('is-fading');
+        setTimeout(finish, FADE_MS);
+      }
+
+      // 첫 페인트 이후 MIN_VISIBLE_MS 동안 보여 주고 페이드. 같은 기준 FORCE_MS 에는 강제로 걷는다.
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          setTimeout(dismiss, MIN_VISIBLE_MS);
+          setTimeout(dismiss, FORCE_MS);
+        });
+      });
+      setTimeout(dismiss, 2000); // rAF 가 안 올 때의 안전장치
+    } catch (e) {}
+  })();
+</script><style>html{scroll-behavior:smooth;color:#e7eefc;background:#050b1f;font-size:17px}@media (width>=720px){html{font-size:18px}}body{color:#e7eefc;background:#050b1f;min-height:100vh;margin:0;font-family:Pretendard Variable,Pretendard Fallback,Pretendard,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,Segoe UI,sans-serif;line-height:1.8}.skip{position:absolute;top:auto;left:-999px}.skip:focus{z-index:10000;color:#fff;background:#0b1b3f;padding:.4rem .7rem;top:1rem;left:1rem}.app-shell{min-height:100vh}.console{z-index:1;grid-template-columns:minmax(0,1fr);min-height:100vh;display:grid;position:relative}@media (width>=860px){.console{grid-template-columns:272px minmax(0,1fr)}}.console.has-status-rail{grid-template-columns:minmax(0,1fr)}@media (width>=1100px){.console.has-status-rail{grid-template-columns:272px minmax(0,1fr) 280px}}.rail{display:none}@media (width>=860px){.rail{background:#081028eb;border-right:1px solid #94a3b838;flex-direction:column;display:flex}}.page,.main-wrap,main#content{min-width:0}.hero-banner{aspect-ratio:16/5.2;background:#0a1433;border-radius:12px;position:relative;overflow:hidden;container-type:size}@media (width<=860px){.hero-banner{aspect-ratio:16/7.5}}@media (width<=480px){.hero-banner{aspect-ratio:16/9.4}}.hero-stage{width:max(100cqw,177.778cqh);height:max(100cqh,56.25cqw);position:absolute;top:50%;left:0;transform:translateY(-50%)}@media (width<=860px){.hero-stage{left:auto;right:0}}.hero-stage picture{width:100%;height:100%;display:block}.hero-photo{object-fit:fill;width:100%;max-width:none;height:100%;display:block}.k9s-table-wrap{overflow:auto}.term-dock{z-index:40;position:fixed;bottom:0;left:0;right:0}::view-transition-group(*){animation-duration:1ms!important;animation-delay:0s!important}::view-transition-old(*){animation-duration:1ms!important;animation-delay:0s!important}::view-transition-new(*){animation-duration:1ms!important;animation-delay:0s!important}</style><link rel="stylesheet" href="/_astro/fonts.vpwzXBHx.css"><link rel="stylesheet" href="/_astro/global.CxJsfjUI.css"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.DuyOhJjb.js"></script><meta name="theme-color" content="#050b1f"><script>
+  (function () {
+    try {
+      // owner UI only after terminal login as repo owner (set by Terminal)
+      if (localStorage.getItem('owner-mode') === '1') {
+        document.documentElement.setAttribute('data-owner', '1');
+      } else {
+        document.documentElement.removeAttribute('data-owner');
+      }
+    } catch (e) {}
+    try {
+      localStorage.removeItem('theme');
+      document.documentElement.setAttribute('data-theme', 'dark');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+      }
+      // boot 화면이 나올 전체 로드(Motion.astro 와 같은 조건: 움직임 허용 + 이 탭에서 아직 안 봄)에서는
+      // 바탕색만 맞춘다. 본문은 가리지 않아서 LCP 가 boot 가 끝날 때까지 기다리지 않는다.
+      // 봇·크롤러는 boot 를 건너뛴다(WebSplash.astro·Motion.astro 와 같은 UA 목록).
+      try {
+        var bootBot = /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link preview|linkedinbot|pinterest|redditbot|whatsapp|telegram|discordbot|applebot|googlebot|yandex|baidu|duckduck|semrush|ahrefs|mj12|bytespider/i.test(navigator.userAgent || '');
+        if (!bootBot && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && sessionStorage.getItem('sunjae-boot-seen') !== '1') {
+          var root = document.documentElement;
+          var release = function () {
+            root.classList.remove('boot-pending');
+          };
+          root.classList.add('boot-pending');
+          document.addEventListener('sunjae:boot-done', release, { once: true });
+          document.addEventListener('DOMContentLoaded', function () {
+            if (!document.getElementById('boot')) release();
+          });
+          setTimeout(release, 700); // 안전장치: boot 가 멈춰도 표시 클래스는 곧 걷힌다
+        }
+      } catch (e) {}
+      // ClientRouter 이동 때 <html> 속성이 새 문서 것으로 바뀌어 motion·주인 표시가 빠지므로, 교체 전에 새 문서에도 같은 규칙으로 붙인다.
+      if (!window.__sunjaeMotionSwap) {
+        window.__sunjaeMotionSwap = true;
+        document.addEventListener('astro:before-swap', function (event) {
+          var next = event.newDocument && event.newDocument.documentElement;
+          if (!next) return;
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) next.classList.add('motion');
+          try {
+            // 위 data-owner 규칙과 같음: owner-mode 깃발이 있을 때만. 로그아웃하면 깃발이 지워져 붙지 않는다.
+            if (localStorage.getItem('owner-mode') === '1') {
+              next.setAttribute('data-owner', '1');
+              // 확인 표시는 지금 페이지에서 이미 확인된 경우에만 그대로 넘긴다 (로그아웃·확인 실패 시 지금 페이지에서 먼저 지워짐).
+              if (document.documentElement.getAttribute('data-owner-verified') === '1') next.setAttribute('data-owner-verified', '1');
+            } else {
+              next.removeAttribute('data-owner');
+              next.removeAttribute('data-owner-verified');
+            }
+          } catch (e) {}
+        });
+      }
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', '#050b1f');
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+</script><style>
+  html.boot-pending,
+  html.boot-pending body {
+    background: #050b1f;
+  }
+</style><title>A100でMIGを有効にする: プロファイル、Podへの割り当て、変更、回収 · SunJae.Log</title><meta name="description" content="GPU Operatorのmig-parted設定でA100 40GBを1g.5gb×7に分割する。UUID指定と任意割り当て、隔離、インスタンスの変更、無効化、VM環境で見えないメトリクスを整理した。"><meta name="author" content="qkrtjswo03"><meta name="copyright" content="© 2026 qkrtjswo03. All Rights Reserved."><meta name="license" content="All Rights Reserved"><link rel="canonical" href="https://qkrtjswo03.github.io/ja/blog/gpu-k8s-05-mig-a100-profile/"><link rel="alternate" hreflang="ko" href="https://qkrtjswo03.github.io/blog/gpu-k8s-05-mig-a100-profile/"><link rel="alternate" hreflang="en" href="https://qkrtjswo03.github.io/en/blog/gpu-k8s-05-mig-a100-profile/"><link rel="alternate" hreflang="ja" href="https://qkrtjswo03.github.io/ja/blog/gpu-k8s-05-mig-a100-profile/"><link rel="alternate" hreflang="x-default" href="https://qkrtjswo03.github.io/blog/gpu-k8s-05-mig-a100-profile/"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="SunJae.Log"><script>
+  function registerSunjaeSw() {
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(function () {});
+  }
+  registerSunjaeSw();
+  document.addEventListener('astro:page-load', registerSunjaeSw);
+  // 새 배포 확인: 열 때·화면으로 돌아올 때 새 서비스 워커를 찾고, 새 워커가 이 페이지를 넘겨받으면 한 번만 새로고침합니다.
+  (function () {
+    if (!('serviceWorker' in navigator) || window.__sunjaeSwUpdate) return;
+    window.__sunjaeSwUpdate = true;
+    var sw = navigator.serviceWorker;
+    var hadController = !!sw.controller;
+    var lastCheck = 0;
+    var pending = false;
+    var check = function () {
+      if (document.hidden || Date.now() - lastCheck < 30000) return;
+      lastCheck = Date.now();
+      sw.getRegistration('/').then(function (reg) {
+        if (reg) return reg.update();
+      }).catch(function () {});
+    };
+    var typing = function () {
+      var el = document.activeElement;
+      return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+    };
+    var reloadOnce = function () {
+      if (!pending || document.hidden || typing()) return;
+      pending = false;
+      try {
+        var last = Number(sessionStorage.getItem('sunjae-sw-reload') || 0);
+        if (Date.now() - last < 15000) return; // 연속 새로고침 방지
+        sessionStorage.setItem('sunjae-sw-reload', String(Date.now()));
+      } catch (e) {}
+      location.reload();
+    };
+    sw.addEventListener('controllerchange', function () {
+      // 첫 설치(이전 워커 없음)는 새로고침하지 않습니다.
+      if (!hadController) {
+        hadController = true;
+        return;
+      }
+      pending = true;
+      reloadOnce();
+    });
+    // 입력 중이었거나 화면이 꺼져 있었으면, 입력을 마치거나 화면으로 돌아왔을 때 새로고침합니다.
+    document.addEventListener('focusout', function () {
+      setTimeout(reloadOnce, 300);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      reloadOnce();
+      check();
+    });
+    window.addEventListener('load', check);
+    document.addEventListener('astro:page-load', check);
+  })();
+</script><link rel="preload" href="/fonts/pretendard/PretendardVariable.critical.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://www.google-analytics.com"><link rel="dns-prefetch" href="https://www.google-analytics.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin><link rel="dns-prefetch" href="https://googleads.g.doubleclick.net"><link rel="preconnect" href="https://tpc.googlesyndication.com" crossorigin><link rel="dns-prefetch" href="https://tpc.googlesyndication.com"><link rel="preload" href="/fonts/jetbrains/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jetbrains/jetbrains-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="alternate" type="application/rss+xml" title="SunJae.Log RSS" href="https://qkrtjswo03.github.io/rss.xml"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="naver-site-verification" content="1852822c3eabd90417fed21892be241192d61531"><meta property="og:type" content="article"><meta property="og:site_name" content="SunJae.Log"><meta property="og:locale" content="ja_JP"><meta property="og:title" content="A100でMIGを有効にする: プロファイル、Podへの割り当て、変更、回収 · SunJae.Log"><meta property="og:description" content="GPU Operatorのmig-parted設定でA100 40GBを1g.5gb×7に分割する。UUID指定と任意割り当て、隔離、インスタンスの変更、無効化、VM環境で見えないメトリクスを整理した。"><meta property="og:url" content="https://qkrtjswo03.github.io/ja/blog/gpu-k8s-05-mig-a100-profile/"><meta property="og:image" content="https://qkrtjswo03.github.io/og/posts/ja/gpu-k8s-05-mig-a100-profile.png?v=5fe52872"><meta property="og:image:alt" content="A100でMIGを有効にする: プロファイル、Podへの割り当て、変更、回収"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A100でMIGを有効にする: プロファイル、Podへの割り当て、変更、回収 · SunJae.Log"><meta name="twitter:description" content="GPU Operatorのmig-parted設定でA100 40GBを1g.5gb×7に分割する。UUID指定と任意割り当て、隔離、インスタンスの変更、無効化、VM環境で見えないメトリクスを整理した。"><meta name="twitter:image" content="https://qkrtjswo03.github.io/og/posts/ja/gpu-k8s-05-mig-a100-profile.png?v=5fe52872"><meta name="twitter:image:alt" content="A100でMIGを有効にする: プロファイル、Podへの割り当て、変更、回収"><meta property="article:published_time" content="2026-11-12T00:40:00.000Z"><meta property="article:modified_time" content="2026-11-12T00:40:00.000Z"><meta property="article:author" content="qkrtjswo03"><meta property="article:tag" content="GPU"><meta property="article:tag" content="MIG"><meta property="article:tag" content="NVIDIA"><meta property="article:tag" content="GPU Operator"><meta property="article:tag" content="Kubernetes"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6293646207002542" crossorigin="anonymous"></script><script async data-goatcounter="https://sunjae.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><script>(function(){const measurementId = "G-K5MXV5N23K";
+
+    // 블로그 주인 방문은 GA4에 세지 않는다.
+    // 주인 모드(owner-mode)이거나 'sjlog:ga-optout' 깃발이 있으면 gtag.js를 아예 불러오지 않는다.
+    // 휴대폰 등 다른 기기는 아무 페이지에 ?ga-optout=1 로 한 번 들어오면 제외되고, ?ga-optout=0 이면 다시 집계된다.
+    (function () {
+      var OPTOUT = 'sjlog:ga-optout';
+      var disableKey = 'ga-disable-' + measurementId;
+      var optedOut = false;
+      try {
+        var url = new URL(window.location.href);
+        var param = url.searchParams.get('ga-optout');
+        if (param === '1') localStorage.setItem(OPTOUT, '1');
+        else if (param === '0') localStorage.removeItem(OPTOUT);
+        if (param !== null) {
+          url.searchParams.delete('ga-optout');
+          history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+        }
+        if (localStorage.getItem('owner-mode') === '1') localStorage.setItem(OPTOUT, '1');
+        optedOut = localStorage.getItem(OPTOUT) === '1';
+      } catch (e) {}
+      // 이 페이지에서 주인 확인이 끝나면 이후 전송도 막는다.
+      document.addEventListener('blog:owner-session', function (event) {
+        if (!event.detail || !event.detail.ok) return;
+        try {
+          localStorage.setItem(OPTOUT, '1');
+        } catch (e) {}
+        window[disableKey] = true;
+      });
+      if (optedOut) {
+        window[disableKey] = true;
+        return;
+      }
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+      document.head.appendChild(tag);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', measurementId);
+    })();
+  })();</script><script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"A100でMIGを有効にする: プロファイル、Podへの割り当て、変更、回収","description":"GPU Operatorのmig-parted設定でA100 40GBを1g.5gb×7に分割する。UUID指定と任意割り当て、隔離、インスタンスの変更、無効化、VM環境で見えないメトリクスを整理した。","datePublished":"2026-11-12T00:40:00.000Z","dateModified":"2026-11-12T00:40:00.000Z","inLanguage":"ja","author":{"@type":"Person","name":"qkrtjswo03","url":"https://qkrtjswo03.github.io/about/"},"publisher":{"@type":"Person","name":"qkrtjswo03","url":"https://qkrtjswo03.github.io"},"mainEntityOfPage":"https://qkrtjswo03.github.io/ja/blog/gpu-k8s-05-mig-a100-profile/","url":"https://qkrtjswo03.github.io/ja/blog/gpu-k8s-05-mig-a100-profile/","image":"https://qkrtjswo03.github.io/og/posts/ja/gpu-k8s-05-mig-a100-profile.png?v=5fe52872","isAccessibleForFree":true,"keywords":"GPU, MIG, NVIDIA, GPU Operator, Kubernetes"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://qkrtjswo03.github.io/ja/"},{"@type":"ListItem","position":2,"name":"記事","item":"https://qkrtjswo03.github.io/ja/blog/"},{"@type":"ListItem","position":3,"name":"A100でMIGを有効にする: プロファイル、Podへの割り当て、変更、回収","item":"https://qkrtjswo03.github.io/ja/blog/gpu-k8s-05-mig-a100-profile/"}]}]</script><style>.astro-route-announcer{clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;top:0;left:0;overflow:hidden}@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*){animation:none!important}::view-transition-old(*){animation:none!important}::view-transition-new(*){animation:none!important}[data-astro-transition-scope]{animation:none!important}}.rail-visitors{color:var(--ink-soft);font-family:var(--mono);font-variant-numeric:tabular-nums;opacity:.85;overflow-wrap:anywhere;margin:0;font-size:.66rem;line-height:1.3}.rail-visitors[hidden]{display:none}@media (prefers-reduced-motion:no-preference){.rail-visitors{animation:.35s ease-out both rail-visitors-in}@keyframes rail-visitors-in{0%{opacity:0}to{opacity:.85}}}
+.reading-progress[data-astro-cid-kw4rgypl]{top:var(--header-h,0px);z-index:40;pointer-events:none;background:0 0;width:100%;max-width:100%;height:3px;position:fixed;left:0;right:0;overflow:hidden}.reading-progress-fill[data-astro-cid-kw4rgypl]{background:linear-gradient(90deg, var(--accent), var(--accent-ink));width:100%;height:100%;box-shadow:0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);transform-origin:0;will-change:transform;transition:transform 90ms linear;display:block;transform:scaleX(0)}@media (prefers-reduced-motion:reduce){.reading-progress-fill[data-astro-cid-kw4rgypl]{will-change:auto;transition:none}}.read-resume[data-astro-cid-wd5qxze7]{left:50%;bottom:calc(var(--term-dock-collapsed-h,2.4rem) + .55rem + env(safe-area-inset-bottom,0px));z-index:24;border:1px solid color-mix(in srgb, var(--cyan) 40%, var(--line));max-width:min(20rem,100vw - 1.5rem);font-family:var(--mono);color:var(--ink-soft);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:#07101fe0;border-radius:999px;align-items:center;gap:.3rem;padding:.18rem .28rem .18rem .55rem;font-size:.68rem;line-height:1.2;display:inline-flex;position:fixed;transform:translate(-50%);box-shadow:0 0 0 1px #22d3ee1a,0 6px 16px #02081859}.read-resume[data-astro-cid-wd5qxze7][hidden]{display:none!important}.read-resume-msg[data-astro-cid-wd5qxze7]{color:#e8f3ff;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.read-resume-msg[data-astro-cid-wd5qxze7]:before{content:"$ ";color:var(--cyan)}.read-resume-go[data-astro-cid-wd5qxze7],.read-resume-dismiss[data-astro-cid-wd5qxze7]{border:1px solid color-mix(in srgb, var(--cyan) 40%, var(--line));color:var(--cyan);font:inherit;cursor:pointer;background:#08142ab3;border-radius:999px;padding:.12rem .4rem}.read-resume-go[data-astro-cid-wd5qxze7]:hover,.read-resume-dismiss[data-astro-cid-wd5qxze7]:hover{filter:brightness(1.15)}.read-resume-dismiss[data-astro-cid-wd5qxze7]{min-width:1.5rem;color:var(--ink-soft);padding-inline:.35rem}.prose img,.hero img{cursor:zoom-in}.img-zoom{width:100vw;max-width:none;height:100vh;max-height:none;color:inherit;background:#040a12e0;border:0;margin:0;padding:0}.img-zoom::backdrop{background:0 0}.img-zoom[open]{cursor:zoom-out;place-items:center;display:grid}.img-zoom img{object-fit:contain;border:1px solid var(--line,#334);background:var(--bg-muted,#0b1520);cursor:zoom-out;border-radius:4px;width:auto;max-width:min(96vw,1400px);height:auto;max-height:92vh;display:block;box-shadow:0 12px 48px #00000073}
+</style><script type="module" src="/_astro/page.I2sg3Kaz.js"></script></head><body><script type="module" src="/_astro/ReadingMarks.astro_astro_type_script_index_0_lang.DuQl9lIq.js"></script><div class="boot" id="boot" hidden><p class="boot-line" data-boot-line hidden>sunjae@k8s:~$ boot</p><p class="boot-line" data-boot-line hidden>sync posts</p><p class="boot-line" data-boot-line hidden>mount k9s</p><p class="boot-line boot-line is-ready" data-boot-line hidden>Ready</p></div><canvas class="matrix-rain" id="matrix-rain" aria-hidden="true"></canvas><button type="button" class="to-top" id="to-top" hidden aria-label="맨 위로">↑</button><script type="module" src="/_astro/Motion.astro_astro_type_script_index_0_lang.BE1t6Gva.js"></script><script type="module">var e=e=>e instanceof HTMLElement&&(e.tagName===`INPUT`||e.tagName===`TEXTAREA`||e.tagName===`SELECT`||e.isContentEditable||!!e.closest(`.term-shell, .term-editor`));document.addEventListener(`keydown`,t=>{if(t.key!==`/`||t.metaKey||t.ctrlKey||t.altKey||e(t.target))return;let n=document.querySelector(`#q`);if(n){t.preventDefault(),t.stopPropagation(),n.focus(),n.select();return}let r=location.pathname.match(/^\/(en|ja|zh)(?:\/|$)/),i=r?`/${r[1]}/search/`:`/search/`;document.querySelector(`.k9s-frame`)&&document.querySelector(`.k9s-frame input`)||(t.preventDefault(),location.assign(i))},!0);</script><!-- Token copy is filled client-side so visitors/crawlers never see it in static HTML. --><!-- 잠긴 글 슬러그는 페이지에 넣지 않습니다. 주인은 토큰 확인 뒤에만 소스 저장소에서 목록을 받습니다. --><dialog data-astro-transition-persist="lock-dialog" class="post-lock-dialog" id="owner-lock-dialog" data-repo="qkrtjswo03/blog-src" aria-labelledby="owner-lock-title"></dialog><script type="module" src="/_astro/LockGate.astro_astro_type_script_index_0_lang.C3yf-w7h.js"></script><a class="skip" href="#content">본문으로 건너뛰기</a><div class="app-shell has-term-dock"><div class="console is-post"><aside class="rail"><div class="rail-head"><a class="brand" href="/ja/" aria-label="sunjae@k8s:~$ SunJae.Log"><span class="ps1"><span class="ps1-user">sunjae</span><span class="ps1-at">@</span><span class="ps1-host">k8s</span><span class="ps1-path">:~</span><span class="ps1-sigil">$</span></span><span class="caret" aria-hidden="true"></span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span><span class="sr-only">메뉴</span></button></div><div class="rail-body" id="site-nav"><div class="rail-intro"><p class="rail-title"><a href="/ja/">SunJae.Log</a></p><p class="rail-lede">Exploring the Cloud Native World.</p><nav class="lang-switch" aria-label="Language"><a href="/blog/gpu-k8s-05-mig-a100-profile/" lang="ko" hreflang="ko">KO</a><a href="/en/blog/gpu-k8s-05-mig-a100-profile/" lang="en" hreflang="en">EN</a><a href="/ja/blog/gpu-k8s-05-mig-a100-profile/" lang="ja" hreflang="ja" aria-current="true">JA</a><a href="/zh/blog/" lang="zh-Hans" hreflang="zh-Hans" class="is-fallback" title="ZH list">ZH</a></nav><a class="repo-link" href="https://github.com/qkrtjswo03?tab=repositories" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5v-9Z"></path><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 11.2V20M4.2 7.7 12 11.2l7.8-3.5"></path></svg>저장소</a></div><nav class="site-nav" aria-label="주요"><a href="/ja/blog/" aria-current="page" title="글" data-astro-prefetch="viewport"><span class="nav-cmd">get posts</span><span class="nav-cursor" aria-hidden="true">▌</span><span class="nav-ko">記事</span></a><a href="/projects/" title="프로젝트" data-astro-prefetch="viewport"><span class="nav-cmd">get projects</span><span class="nav-ko">プロジェクト</span></a><a href="/archive/" title="시리즈 모음" data-astro-prefetch="viewport"><span class="nav-cmd">get series</span><span class="nav-ko">シリーズ</span></a><a href="/about/" title="소개" data-astro-prefetch="viewport"><span class="nav-cmd">describe me</span><span class="nav-ko">紹介</span></a></nav><div class="rail-foot"><nav class="rail-links" aria-label="바닥"><a href="/about/">소개</a><a href="/license/">저작권</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="/rss.xml">RSS</a></nav><p class="rail-status"><span class="status-dot" aria-hidden="true"></span><span class="status-word">Ready</span><span class="dim">© 2026 qkrtjswo03 · All Rights Reserved</span></p><div class="rail-uptime" title="uptime는 블로그 시작일(2026-11-03)부터 이 빌드 시각까지 경과한 일수입니다. last deploy는 빌드 시각(Asia/Seoul)입니다."><div class="rail-uptime-row"><p class="rail-uptime-kicker">$ uptime</p><p class="rail-uptime-value"><span class="rail-uptime-dot" aria-hidden="true"></span><span>45d</span></p></div><p class="rail-uptime-deploy">last deploy 2026-12-18 19:21 KST</p></div><p class="rail-visitors" data-gc-visitors="sunjae" aria-label="조회 수: 오늘과 누적" hidden>오늘 조회 <span data-gc-today>0</span> · 누적 조회 <span data-gc-total>0</span></p><script type="module">var e=null;function t(){return new Intl.DateTimeFormat(`en-CA`,{timeZone:`Asia/Seoul`,year:`numeric`,month:`2-digit`,day:`2-digit`}).format(new Date)}async function n(e,t){let n=await fetch(`${e}TOTAL.json${t}`,{credentials:`omit`,mode:`cors`});if(!n.ok)throw Error(String(n.status));let r=await n.json();if(r==null||r.count==null)throw Error(`no count`);let i=String(r.count).trim();if(!i||i.length>16)throw Error(`bad count`);return i}function r(r){let i=t(),a=`gc:visitors:${i}`;try{let e=JSON.parse(sessionStorage.getItem(a)||`null`);if(e&&Date.now()-e.t<3e5&&e.c?.today!=null&&e.c?.total!=null)return Promise.resolve(e.c)}catch{}if(e)return e;let o=`https://${r}.goatcounter.com/counter/`;return e=Promise.all([n(o,``),n(o,`?start=${i}&end=${i}`)]).then(([e,t])=>{if(/^[0\s.,]*$/.test(e))throw Error(`empty total`);let n={today:t,total:e};try{sessionStorage.setItem(a,JSON.stringify({t:Date.now(),c:n}))}catch{}return n}).finally(()=>{e=null})}function i(){document.querySelectorAll(`[data-gc-visitors]`).forEach(e=>{let t=e.getAttribute(`data-gc-visitors`);t&&r(t).then(t=>{let n=e.querySelector(`[data-gc-today]`),r=e.querySelector(`[data-gc-total]`);n&&r&&(n.textContent=t.today,r.textContent=t.total,e.hidden=!1)},()=>{e.hidden=!0})})}i(),document.addEventListener(`astro:page-load`,i);</script></div></div></aside><main id="content" class="page"><div class="reading-progress" aria-hidden="true" data-check="readprog-20261112-toc" data-astro-cid-kw4rgypl><span class="reading-progress-fill" data-astro-cid-kw4rgypl></span></div><script type="module">var e=new AbortController,t=()=>{e.abort(),e=new AbortController;let{signal:t}=e,n=document.querySelector(`.reading-progress-fill`),r=document.querySelector(`.post-main .prose`);if(!n||!r)return;let i=!1,a=()=>{i=!1;let e=r.getBoundingClientRect(),t=e.top+window.scrollY,a=Math.max(1,e.height-window.innerHeight*.6),o=(window.scrollY-t+window.innerHeight*.3)/a;n.style.transform=`scaleX(${Math.min(1,Math.max(0,o))})`},o=()=>{i||(i=!0,requestAnimationFrame(a))};if(window.addEventListener(`scroll`,o,{passive:!0,signal:t}),window.addEventListener(`resize`,o,{passive:!0,signal:t}),a(),!window.matchMedia(`(prefers-reduced-motion: reduce)`).matches&&`IntersectionObserver`in window){let e=new IntersectionObserver(t=>{for(let n of t)n.isIntersecting&&(n.target.classList.add(`is-scanning`),e.unobserve(n.target))},{threshold:.5});document.querySelectorAll(`.prose figure`).forEach(t=>{t.querySelector(`img[src*="/images/blog/"][src$=".png"]`)&&(t.classList.add(`diagram-scan`),e.observe(t))}),t.addEventListener(`abort`,()=>e.disconnect())}};t(),document.addEventListener(`astro:page-load`,t);</script><div class="read-resume" data-read-resume data-check="readfix-20261116" hidden data-astro-cid-wd5qxze7><span class="read-resume-msg" data-read-resume-msg data-astro-cid-wd5qxze7>이전에 읽던 위치로 이동</span><button type="button" class="read-resume-go" data-read-resume-go data-astro-cid-wd5qxze7>이어 읽기</button><button type="button" class="read-resume-dismiss" data-read-resume-dismiss aria-label="닫기" title="esc" data-astro-cid-wd5qxze7>×</button></div><script type="module" src="/_astro/ReadingResume.astro_astro_type_script_index_0_lang.DkggGz26.js"></script><script type="module">var e=[],t=!1,n=e=>{let{wrap:t,outer:n,hint:r}=e,i=t.scrollWidth>t.clientWidth+2;t.classList.toggle(`is-scrollable`,i),n.classList.toggle(`is-scrollable`,i),r.hidden=!i;let a=t.scrollWidth-t.clientWidth;t.classList.toggle(`is-at-end`,!i||t.scrollLeft>=a-2),t.classList.toggle(`is-at-start`,!i||t.scrollLeft<=2)},r=()=>{e.forEach(n)},i=()=>{e=[],document.querySelectorAll(`.console.is-post .post-main .md-body table, .console.is-post .prose.md-body table`).forEach(t=>{if(t.classList.contains(`k9s-table`)||t.closest(`.k9s, .k9s-table-wrap`))return;let r=t.closest(`.md-table-scroll`),i=t.closest(`.md-table-scroll-outer`),a=i?.querySelector(`.md-table-scroll-hint`)??null;if(!r||!i||!a){if(t.closest(`.md-table-scroll`))return;if(i=document.createElement(`div`),i.className=`md-table-scroll-outer`,r=document.createElement(`div`),r.className=`md-table-scroll`,r.setAttribute(`data-check`,`readfix-20261116`),r.setAttribute(`role`,`region`),r.setAttribute(`tabindex`,`0`),r.setAttribute(`aria-label`,`표, 옆으로 밀어 보기`),a=document.createElement(`p`),a.className=`md-table-scroll-hint`,a.hidden=!0,a.textContent=`← 옆으로 밀어 보기 →`,t.parentNode?.insertBefore(i,t),r.appendChild(t),i.appendChild(r),i.appendChild(a),r.addEventListener(`scroll`,()=>{let e=r.scrollWidth-r.clientWidth;r.classList.toggle(`is-at-end`,r.scrollLeft>=e-2),r.classList.toggle(`is-at-start`,r.scrollLeft<=2)},{passive:!0}),typeof ResizeObserver==`function`){let i=r,a=new ResizeObserver(()=>{let t=e.find(e=>e.wrap===i);t&&n(t)});a.observe(r),a.observe(t)}}let o={wrap:r,table:t,outer:i,hint:a};e.push(o),n(o)})};i(),document.addEventListener(`astro:page-load`,i),t||(t=!0,window.addEventListener(`resize`,r,{passive:!0}));</script><article class="post-layout" data-copy-guard data-copy-open><header class="post-header"><div class="post-crumbrow"><nav class="post-crumb" aria-label="経路"><a href="/ja/blog/">SunJae.Log</a><span class="sep" aria-hidden="true">/</span><span>Kubernetes</span><span class="sep" aria-hidden="true">/</span><em aria-current="page">A100でMIGを有効にする: プロファイル、Podへの割り当て、変更、回収</em></nav><button type="button" class="post-wide-btn" data-post-wide aria-pressed="false" title="本文幅の切り替え"><span aria-hidden="true">↔</span> ページ幅</button></div><h1>A100でMIGを有効にする: プロファイル、Podへの割り当て、変更、回収</h1><p class="post-byline"><span class="post-av" aria-hidden="true">S</span><strong>SunJae</strong><span class="dot" aria-hidden="true"></span><span class="meta-item">公開 <time class="meta-mono" datetime="2026-11-12T00:40:00.000Z">2026.11.12</time></span><span class="meta-item meta-mono">10分</span><span class="meta-item meta-mono" data-gc-path="/ja/blog/gpu-k8s-05-mig-a100-profile/" hidden>閲覧 <span data-gc-count>—</span></span><span class="post-lock-badge is-open" role="status" title="公開記事"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0"></path></svg>公開</span></p><p class="lede">GPU Operatorのmig-parted設定でA100 40GBを1g.5gb×7に分割する。UUID指定と任意割り当て、隔離、インスタンスの変更、無効化、VM環境で見えないメトリクスを整理した。</p><details class="post-fold"><summary>目次</summary><nav class="toc toc-preview" data-post-toc data-toc-variant="preview" aria-label="Sections"><p>Sections</p><ol><li><a href="#1-プロファイル設定の形" data-toc-link data-toc-slug="1-プロファイル設定の形">1. プロファイル設定の形</a></li><li><a href="#2-プロファイルを有効にする" data-toc-link data-toc-slug="2-プロファイルを有効にする">2. プロファイルを有効にする</a></li><li><a href="#3-podへmigを割り当てる" data-toc-link data-toc-slug="3-podへmigを割り当てる">3. PodへMIGを割り当てる</a></li><li class="toc-sub"><a href="#静的割り当て-uuidを指定する" data-toc-link data-toc-slug="静的割り当て-uuidを指定する">静的割り当て: UUIDを指定する</a></li><li class="toc-sub"><a href="#動的割り当て-リソースだけ指定する" data-toc-link data-toc-slug="動的割り当て-リソースだけ指定する">動的割り当て: リソースだけ指定する</a></li><li><a href="#4-ノードを再起動すると" data-toc-link data-toc-slug="4-ノードを再起動すると">4. ノードを再起動すると</a></li><li><a href="#5-資源隔離の試験" data-toc-link data-toc-slug="5-資源隔離の試験">5. 資源隔離の試験</a></li><li><a href="#6-変更-gpu設定とインスタンスを入れ替える" data-toc-link data-toc-slug="6-変更-gpu設定とインスタンスを入れ替える">6. 変更: GPU設定とインスタンスを入れ替える</a></li><li><a href="#7-回収と無効化" data-toc-link data-toc-slug="7-回収と無効化">7. 回収と無効化</a></li><li><a href="#8-負荷試験のyaml" data-toc-link data-toc-slug="8-負荷試験のyaml">8. 負荷試験のYAML</a></li><li><a href="#9-この構成で見えるメトリクスの限界" data-toc-link data-toc-slug="9-この構成で見えるメトリクスの限界">9. この構成で見えるメトリクスの限界</a></li><li><a href="#まとめ" data-toc-link data-toc-slug="まとめ">まとめ</a></li></ol></nav><script type="module">var e=null,t=e=>{let t=e.trim();if(!t)return null;let n=Number.parseFloat(t);if(!Number.isFinite(n))return null;if(t.endsWith(`rem`)||t.endsWith(`em`)){let e=Number.parseFloat(getComputedStyle(document.documentElement).fontSize);return n*(Number.isFinite(e)&&e>0?e:16)}return n},n=()=>{let e=document.querySelector(`.rail`);if(e){let t=getComputedStyle(e);if((t.position===`sticky`||t.position===`fixed`)&&(t.top===`0px`||t.top===`0`)){let t=(e.querySelector(`.rail-head`)??e).getBoundingClientRect().height;if(t>0)return t+14}}let n=t(getComputedStyle(document.documentElement).getPropertyValue(`--header-h`));return(n!=null&&n>0?n:0)+14},r=()=>window.matchMedia(`(prefers-reduced-motion: reduce)`).matches,i=e=>{e.classList.add(`is-toc-flash`),window.setTimeout(()=>e.classList.remove(`is-toc-flash`),1100)},a=(e,{push:t=!0}={})=>{let a=document.getElementById(e);if(!a)return!1;let o=a.getBoundingClientRect().top+window.scrollY-n();if(window.scrollTo({top:Math.max(0,o),behavior:r()?`auto`:`smooth`}),t){let t=`${location.pathname}${location.search}#${e}`;history.pushState(null,``,t)}return i(a),document.querySelectorAll(`[data-toc-link]`).forEach(t=>{t.classList.toggle(`is-active`,t.dataset.tocSlug===e)}),!0},o=()=>{e?.abort(),e=new AbortController;let{signal:t}=e,i=[...document.querySelectorAll(`[data-toc-link]`)];if(i.length===0)return;document.addEventListener(`click`,e=>{let t=e.target?.closest?.(`[data-toc-link]`);if(!t)return;let n=t.dataset.tocSlug;n&&(e.preventDefault(),a(n))},{signal:t});let o=[...new Set(i.map(e=>e.dataset.tocSlug).filter(Boolean))].map(e=>document.getElementById(e)).filter(e=>!!e),s=``,c=e=>{if(e===s)return;s=e,i.forEach(t=>t.classList.toggle(`is-active`,t.dataset.tocSlug===e));let t=document.querySelector(`[data-toc-follow]`),n=window.matchMedia(`(min-width: 1100px) and (max-width: 1679px)`).matches&&t?.classList.contains(`is-open`);if(!window.matchMedia(`(min-width: 1680px)`).matches&&!n)return;let a=document.querySelector(`.post-side [data-post-toc]`),o=a?.querySelector(`[data-toc-link].is-active`);o&&a&&o.scrollIntoView({block:`nearest`,inline:`nearest`,behavior:r()?`auto`:`smooth`})},l=()=>{let e=n()+8,t=o[0];for(let n of o)n.getBoundingClientRect().top-e<=0&&(t=n);t?.id&&c(t.id)};if(`IntersectionObserver`in window&&o.length){let e=new IntersectionObserver(e=>{let t=e.filter(e=>e.isIntersecting).sort((e,t)=>e.boundingClientRect.top-t.boundingClientRect.top)[0]?.target;t?.id&&c(t.id)},{rootMargin:`-${n()}px 0px -55% 0px`,threshold:[0,.1,1]});o.forEach(t=>e.observe(t)),t.addEventListener(`abort`,()=>e.disconnect())}let u=!1,d=()=>{u||(u=!0,requestAnimationFrame(()=>{u=!1,l()}))};window.addEventListener(`scroll`,d,{passive:!0,signal:t}),window.addEventListener(`resize`,d,{passive:!0,signal:t});let f=decodeURIComponent(location.hash.replace(/^#/,``));f&&document.getElementById(f)?window.requestAnimationFrame(()=>a(f,{push:!1})):o[0]&&c(o[0].id)},s=()=>{let e=document.querySelector(`[data-toc-follow]`),t=e?.querySelector(`.toc-follow-toggle`);if(!e||!t||t.dataset.bound===`1`)return;t.dataset.bound=`1`;let n=()=>window.matchMedia(`(min-width: 1100px) and (max-width: 1679px)`).matches,r=n=>{e.classList.toggle(`is-open`,n),t.setAttribute(`aria-expanded`,n?`true`:`false`)};t.addEventListener(`click`,t=>{t.stopPropagation(),n()&&r(!e.classList.contains(`is-open`))}),document.addEventListener(`pointerdown`,t=>{if(!n()||!e.classList.contains(`is-open`))return;let i=t.target;i instanceof Node&&e.contains(i)||r(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&r(!1)}),e.querySelectorAll(`[data-toc-link]`).forEach(e=>{e.addEventListener(`click`,()=>{n()&&r(!1)})}),window.matchMedia(`(min-width: 1100px) and (max-width: 1679px)`).addEventListener(`change`,e=>{e.matches||r(!1)})};o(),s(),document.addEventListener(`astro:page-load`,o),document.addEventListener(`astro:page-load`,s);</script></details><div class="list-head post-owner-row"><div class="owner-actions" data-owner-post-actions hidden></div><script type="module" src="/_astro/InlineEditor.astro_astro_type_script_index_0_lang.BgB-uLUQ.js"></script></div></header><div class="post-main"><p class="post-lock-pending" data-locked-pending hidden>この記事は非公開です。本文はリポジトリの所有者だけが読めます。</p><p class="post-lock-deploy" data-lock-deploy hidden></p><div class="post-lock-body" data-post-lock-body data-baked-locked="0"><aside class="verify-box" aria-label="検証条件"><p class="verify-box-kicker">検証条件</p><dl class="verify-box-grid"><div><dt>環境</dt><dd>OpenStack VM上のKubernetes、NVIDIA A100 PCIe 40GB、GPU Operator v24.9.2</dd></div><div><dt>検証時期</dt><dd><time datetime="2025-09-01">2025-09</time></dd></div><div class="verify-box-conclusion"><dt>結論</dt><dd>MIGはノードラベル nvidia.com/mig.config の一行でオンオフする。反映を終えるにはワーカーの再起動が要り、インスタンスが足りないとPodはPendingのまま残る。</dd></div></dl></aside><div class="prose md-body" data-locked-prose><p><a href="/blog/gpu-k8s-04-time-slicing/">Time-Slicing（韓国語）</a>は設定が簡単だが、メモリは分割できない。隔離が要る作業のためにA100を <strong>MIG</strong> で切った。この記事はプロファイルの有効化から、Podへの割り当て、変更、回収までを順に残す。GPU一枚だけにMIGを掛ける手順は <a href="/blog/gpu-k8s-06-mig-per-gpu/">次の記事（韓国語）</a> にある。</p>
+<h2 id="1-プロファイル設定の形">1. プロファイル設定の形</h2>
+<p><code>gpu-operator</code> チャートは <code>default-mig-parted-config</code> というConfigMapを標準で作る。GPUの型ごとに使えるMIG構成が、名前付きプロファイルとして入っている。A100-40GBで <code>1g.5gb</code> を7個作るプロファイルはこうである。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">apiVersion</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">v1</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">data</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  config.yaml</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8" class="yaml-block-scalar">|</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    version: v1</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    mig-configs:</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      all-1g.5gb:</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">        - devices: all</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">          mig-enabled: true</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">          mig-devices:</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">            "1g.5gb": 7</span></span></code></pre>
+<p>ClusterPolicyでは二つを決める。<code>mig.strategy</code> はプロファイルを一種類にするか（<code>single</code>）、混ぜるか（<code>mixed</code>）を決める。<code>migManager.config</code> はどのConfigMapを見るかと、初期状態を決める。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">spec</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  mig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    strategy</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">mixed</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  migManager</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    enabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">      name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">default-mig-parted-config</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">      default</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">all-disabled</span></span></code></pre>
+<p>自作プロファイルを使うなら、<code>name</code> にそのConfigMap名を入れる。</p>
+<h2 id="2-プロファイルを有効にする">2. プロファイルを有効にする</h2>
+<p>ノードの <code>nvidia.com/mig.config</code> ラベルを、使いたいプロファイル名に変える。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash" data-meta="warn=&quot;ノードのMIG設定を変更する。そのノードのGPUワークロードに影響する&quot;"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">kubectl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> label</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> nodes</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> gpu-node-1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> nvidia.com/mig.config=all-1g.5gb</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --overwrite</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">kubectl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> get</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> nodes</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -L</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> nvidia.com/mig.config</span></span></code></pre>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>NAME         STATUS   ROLES        AGE    VERSION   MIG.CONFIG</span></span>
+<span class="line"><span>gpu-node-1   Ready    gpu,worker   166d   v1.29.7   all-1g.5gb</span></span></code></pre>
+<p>適用中か完了かは、ノード上の <code>nvidia-smi</code> のMIG列で分かる。<code>Enabled*</code> は適用中、<code>Enabled</code> は完了である。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>|   0  NVIDIA A100-PCIE-40GB          Off |   00000000:00:05.0 Off |                   On |</span></span>
+<span class="line"><span>|                                         |                        |              Enabled*|</span></span></code></pre>
+<p>適用を終えるにはワーカーノードを再起動する。OpenStackのVMならハードリブートが確実だ。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash" data-meta="warn=&quot;ノードを再起動する&quot;"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">reboot</span></span></code></pre>
+<p>再起動後、<code>nvidia-smi</code> の <code>MIG devices</code> 表に <code>1g.5gb</code> が7つ出る。ノードラベルも変わる。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>nvidia.com/mig-1g.5gb.count=7</span></span>
+<span class="line"><span>nvidia.com/mig-1g.5gb.replicas=1</span></span>
+<span class="line"><span>nvidia.com/mig-1g.5gb.product=NVIDIA-A100-PCIE-40GB-MIG-1g.5gb</span></span>
+<span class="line"><span>nvidia.com/mig.config=all-1g.5gb</span></span>
+<span class="line"><span>nvidia.com/mig.strategy=single</span></span>
+<span class="line"><span>nvidia.com/gpu.replicas=0</span></span></code></pre>
+<p>MIGが有効になると、GPU単位のラベル <code>nvidia.com/gpu.replicas</code> は <code>0</code> になる。個々のインスタンスは <code>nvidia-smi -L</code> でUUIDとして並ぶ。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>MIG 1g.5gb      Device  0: (UUID: MIG-&lt;uuid&gt;)</span></span>
+<span class="line"><span>MIG 1g.5gb      Device  1: (UUID: MIG-&lt;uuid&gt;)</span></span>
+<span class="line"><span>...</span></span>
+<span class="line"><span>MIG 1g.5gb      Device  6: (UUID: MIG-&lt;uuid&gt;)</span></span></code></pre>
+<aside class="ad-slot ad-slot-mid" aria-label="광고" data-ad-lazy><p class="ad-label">광고</p><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-6293646207002542" data-ad-format="fluid" data-ad-layout="in-article" data-ad-slot="5611134808"></ins></aside><h2 id="3-podへmigを割り当てる">3. PodへMIGを割り当てる</h2>
+<p>方法は二つある。</p>
+<h3 id="静的割り当て-uuidを指定する">静的割り当て: UUIDを指定する</h3>
+<p><code>resources.limits</code> にプロファイルのリソースを書き、<code>NVIDIA_VISIBLE_DEVICES</code> に使うインスタンスのUUIDを書く。複数を一度に渡せる。上限はプロファイルラベル <code>nvidia.com/mig-1g.5gb.count</code> の値までだ。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">resources</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  limits</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    nvidia.com/mig-1g.5gb</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">env</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">- </span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">NVIDIA_VISIBLE_DEVICES</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"MIG-&lt;uuid-1&gt;,MIG-&lt;uuid-2&gt;"</span></span></code></pre>
+<h3 id="動的割り当て-リソースだけ指定する">動的割り当て: リソースだけ指定する</h3>
+<p>UUIDを書かなければ、空いているインスタンスの一つが任意に割り当てられる。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">resources</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  limits</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    nvidia.com/mig-1g.5gb</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span></span></code></pre>
+<p>試験では <code>gpu-burn</code> で負荷を掛けるDeploymentを使った。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">containers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">- </span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">gpu-burn</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  image</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"oguzpastirmaci/gpu-burn"</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  command</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"sh"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"-c"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"while true; do ./gpu_burn -m 1024 200; sleep 3000; done"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  resources</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    limits</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">      nvidia.com/mig-1g.5gb</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span></span></code></pre>
+<h2 id="4-ノードを再起動すると">4. ノードを再起動すると</h2>
+<p>再起動すると既存Podは <code>UnexpectedAdmissionError</code> のまま残り、新しいPodが作られてMIGインスタンスを受け取り直す。残ったPodは自分で消す。他の方式と同じ動きである。</p>
+<h2 id="5-資源隔離の試験">5. 資源隔離の試験</h2>
+<p><code>1g.5gb</code> が7つあるところへPodを7つ置いた。各Podは <code>nvidia.com/mig-1g.5gb: 1</code> を要求し、Pod内の <code>nvidia-smi</code> で別UUIDのインスタンスを使っていることを確認した。もう一つ置くと、スケジューラは空きが無いと判定し、Podを <code>Pending</code> のままにした。<a href="/blog/gpu-k8s-04-time-slicing/">Time-Slicing（韓国語）</a>が超過分もいったん起動し、実行中に失敗したのと対照的である。</p>
+<figure>
+  <a href="/images/blog/gpu-k8s-05-mig-a100-profile/pending-pod.jpg">
+    <img src="/images/blog/gpu-k8s-05-mig-a100-profile/pending-pod.jpg" alt="kubectl get podsでcuda-test Pod 8つのうち7つがRunning、1つがPendingと出た結果" loading="eager" fetchpriority="high" decoding="async" width="1012" height="348" />
+  </a>
+</figure>
+<h2 id="6-変更-gpu設定とインスタンスを入れ替える">6. 変更: GPU設定とインスタンスを入れ替える</h2>
+<ul>
+<li><strong>GPU Podから通常Podへ</strong>: <code>runtimeClassName: nvidia</code> と <code>nvidia.com/mig-1g.5gb</code> を消して再applyすると、新しいPodでは <code>nvidia-smi: command not found</code> になる。</li>
+<li><strong>通常PodからGPU Podへ</strong>: 二つを戻すと、新しいPodでGPUが見え、TensorFlowのスクリプトがGPUメモリを使う。</li>
+<li><strong>MIG#1からMIG#2へ</strong>: <code>NVIDIA_VISIBLE_DEVICES</code> のUUIDを別インスタンスのものに変えてapplyすると、新しいPodがそのインスタンスを受け取る。</li>
+</ul>
+<h2 id="7-回収と無効化">7. 回収と無効化</h2>
+<p>Podを消すと、占有していたインスタンスが返る。同じマニフェストを再デプロイすれば、また割り当てられる。</p>
+<p>MIGそのものを切るには、ラベルを <code>all-disabled</code> にして再起動する。Podにインスタンスが付いたまま切る場合を確認した試験である。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash" data-meta="warn=&quot;MIGを無効化する。そのノードのGPUワークロードに影響する&quot;"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">kubectl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> label</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> nodes</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> gpu-node-1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> nvidia.com/mig.config=all-disabled</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --overwrite</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">kubectl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> get</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> nodes</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -L</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> nvidia.com/mig.config</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">reboot</span></span></code></pre>
+<p>再起動後、<code>nvidia-smi</code> の <code>MIG M.</code> は <code>Disabled</code> になり、<code>MIG devices</code> の表は消える。</p>
+<h2 id="8-負荷試験のyaml">8. 負荷試験のYAML</h2>
+<p>パススルーとMIGでメトリクスを比べたときの負荷Deploymentである。パススルーはGPU全体に <code>-m 700</code>、MIGは <code>1g.5gb</code> ごとに <code>-m 1700</code> を掛けた。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># MIGモード: インスタンス一つにつきPod一つ、6個</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">apiVersion</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">apps/v1</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">kind</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">Deployment</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">metadata</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">cuda-test-1</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">spec</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  replicas</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">6</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  selector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    matchLabels</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">      app</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">cuda-test-1</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  template</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    metadata</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">      labels</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">        app</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">cuda-test-1</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    spec</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">      containers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      - </span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">gpu-burn</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">        image</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">oguzpastirmaci/gpu-burn</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">        command</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"sh"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"-c"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"while true; do ./gpu_burn -m 1700; done"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">        resources</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">          limits</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">            nvidia.com/mig-1g.5gb</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span></span></code></pre>
+<h2 id="9-この構成で見えるメトリクスの限界">9. この構成で見えるメトリクスの限界</h2>
+<p>GPUをVMに付けて使っているので、メトリクスがどこで見えるかも残しておく。</p>
+<table>
+<thead>
+<tr>
+<th>構成</th>
+<th>見る場所</th>
+<th>見えるもの</th>
+<th>見えないもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>パススルー</td>
+<td>VM</td>
+<td>GPU使用率、温度・電力、メモリ使用量、クロック</td>
+<td>-</td>
+</tr>
+<tr>
+<td>VM内でMIGを構成</td>
+<td>VM</td>
+<td>温度・電力、メモリ使用量、クロック</td>
+<td>GPU使用率</td>
+</tr>
+<tr>
+<td>ホストがVMへMIGインスタンスを割り当て</td>
+<td>VM</td>
+<td>メモリ使用量、クロック</td>
+<td>GPU使用率、温度・電力</td>
+</tr>
+<tr>
+<td>ホストがVMへMIGインスタンスを割り当て</td>
+<td>ホスト</td>
+<td>温度・電力、クロック、GPUメモリの割り当て量</td>
+<td>GPU使用率、GPUメモリ使用量</td>
+</tr>
+</tbody>
+</table>
+<p>パススルーでは、GPUを設定したVMが一つでもあるとホスト側の大半のメトリクスが欠ける。無ければすべて正常に出る。まとめると、MIGモードでは使用率の監視が制限され、ホストではGPUメモリの「使用量」ではなく「割り当て量」だけが見える。Time-Slicingは前の記事のとおり、プロセスごとのメモリは見えない。</p>
+<h2 id="まとめ">まとめ</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有効化</td>
+<td><code>nvidia.com/mig.config</code> ラベルとワーカーの再起動</td>
+</tr>
+<tr>
+<td>割り当て</td>
+<td>UUID指定（静的）か、リソースだけ指定（動的）</td>
+</tr>
+<tr>
+<td>過剰デプロイ</td>
+<td>インスタンス数を超えると <code>Pending</code></td>
+</tr>
+<tr>
+<td>変更</td>
+<td>GPU項目の追加・削除、UUIDの入れ替え</td>
+</tr>
+<tr>
+<td>無効化</td>
+<td>ラベルを <code>all-disabled</code> にして再起動</td>
+</tr>
+</tbody>
+</table>
+</div><div data-ad-lazy><aside class="ad-slot ad-slot-in-article" aria-label="광고"><p class="ad-label">광고</p><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-6293646207002542" data-ad-format="auto" data-full-width-responsive="true" data-ad-slot="9413519144"></ins></aside></div><section class="post-end" aria-label="記事の終わり"><p class="post-labels"><span class="post-labels-k">ラベル</span><span class="post-label">GPU</span><span class="post-label">MIG</span><span class="post-label">NVIDIA</span><span class="post-label">GPU Operator</span><span class="post-label">Kubernetes</span></p><nav class="pager" aria-label="ほかの記事"><a href="/ja/blog/cilium-network-policy-l3-l4-l7/"><span>← 前の記事</span><strong>CiliumNetworkPolicyでL3・L4・L7のトラフィックを止める</strong></a><a class="next" href="/ja/blog/thanos-ha-02-kind-test/"><span>次の記事 →</span><strong>kindで試すThanosのPrometheus HA</strong></a></nav></section></div></div><aside class="post-side" data-toc-follow data-check="tocfollow-20261112"><button type="button" class="toc-follow-toggle" aria-expanded="false" aria-controls="toc-follow-panel">目次</button><div class="toc-follow-panel" id="toc-follow-panel"><nav class="toc" data-post-toc data-toc-variant="side" aria-label="이 페이지에서"><p>이 페이지에서</p><ol><li><a href="#1-プロファイル設定の形" data-toc-link data-toc-slug="1-プロファイル設定の形">1. プロファイル設定の形</a></li><li><a href="#2-プロファイルを有効にする" data-toc-link data-toc-slug="2-プロファイルを有効にする">2. プロファイルを有効にする</a></li><li><a href="#3-podへmigを割り当てる" data-toc-link data-toc-slug="3-podへmigを割り当てる">3. PodへMIGを割り当てる</a></li><li class="toc-sub"><a href="#静的割り当て-uuidを指定する" data-toc-link data-toc-slug="静的割り当て-uuidを指定する">静的割り当て: UUIDを指定する</a></li><li class="toc-sub"><a href="#動的割り当て-リソースだけ指定する" data-toc-link data-toc-slug="動的割り当て-リソースだけ指定する">動的割り当て: リソースだけ指定する</a></li><li><a href="#4-ノードを再起動すると" data-toc-link data-toc-slug="4-ノードを再起動すると">4. ノードを再起動すると</a></li><li><a href="#5-資源隔離の試験" data-toc-link data-toc-slug="5-資源隔離の試験">5. 資源隔離の試験</a></li><li><a href="#6-変更-gpu設定とインスタンスを入れ替える" data-toc-link data-toc-slug="6-変更-gpu設定とインスタンスを入れ替える">6. 変更: GPU設定とインスタンスを入れ替える</a></li><li><a href="#7-回収と無効化" data-toc-link data-toc-slug="7-回収と無効化">7. 回収と無効化</a></li><li><a href="#8-負荷試験のyaml" data-toc-link data-toc-slug="8-負荷試験のyaml">8. 負荷試験のYAML</a></li><li><a href="#9-この構成で見えるメトリクスの限界" data-toc-link data-toc-slug="9-この構成で見えるメトリクスの限界">9. この構成で見えるメトリクスの限界</a></li><li><a href="#まとめ" data-toc-link data-toc-slug="まとめ">まとめ</a></li></ol></nav></div><div data-ad-lazy><aside class="ad-slot ad-slot-sidebar" aria-label="광고"><p class="ad-label">광고</p><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-6293646207002542" data-ad-format="auto" data-full-width-responsive="true" data-ad-slot="6743510815"></ins></aside></div></aside></article><script>
+    (function () {
+      var article = document.querySelector('[data-post-lock-body][data-baked-locked="1"]');
+      if (!article) return;
+      article.setAttribute('hidden', '');
+      if (document.documentElement.getAttribute('data-owner-verified') === '1') return;
+      var prose = article.querySelector('[data-locked-prose]');
+      if (prose) prose.replaceChildren();
+    })();
+  </script><script>
+    // 페이지 너비 토글: 선택은 이 브라우저에만 저장한다. 이동할 때마다 다시 적용한다.
+    (function () {
+      var KEY = 'blog-post-wide';
+      var apply = function () {
+        var wide = false;
+        try { wide = localStorage.getItem(KEY) === '1'; } catch (e) {}
+        document.documentElement.toggleAttribute('data-post-wide', wide);
+        document.querySelectorAll('[data-post-wide]').forEach(function (b) {
+          if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', wide ? 'true' : 'false');
+        });
+      };
+      apply();
+      if (window.__postWideBound) return;
+      window.__postWideBound = true;
+      document.addEventListener('astro:after-swap', apply);
+      document.addEventListener('astro:page-load', apply);
+      document.addEventListener('click', function (event) {
+        var t = event.target;
+        var btn = t && t.closest && t.closest('button[data-post-wide]');
+        if (!btn) return;
+        var next = document.documentElement.hasAttribute('data-post-wide') ? '0' : '1';
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+        apply();
+      });
+    })();
+  </script><!-- sunjae-copy-open --><dialog data-astro-transition-persist="img-zoom" class="img-zoom" id="img-zoom" aria-label="이미지 확대"></dialog><script type="module">var e=()=>{let e=document.getElementById(`img-zoom`);return e instanceof HTMLDialogElement?e:null},t=()=>{let t=e();t&&t.dataset.zoomBound!==`1`&&(t.dataset.zoomBound=`1`,t.addEventListener(`cancel`,e=>{e.preventDefault(),t.open&&t.close()}),t.addEventListener(`close`,()=>{t.querySelector(`img`)?.remove()}))};window.__sunjaeZoom||(window.__sunjaeZoom=!0,document.addEventListener(`click`,t=>{let n=e();if(!n)return;let r=t.target;if(!(r instanceof Element))return;if(n.open){t.preventDefault(),n.close();return}let i=r.closest(`.prose img, .hero img`);if(!(i instanceof HTMLImageElement)||!i.src)return;t.preventDefault(),t.stopPropagation();let a=n.querySelector(`img`);a instanceof HTMLImageElement||(a=document.createElement(`img`),n.appendChild(a));let o=i.getAttribute(`data-original`);a.src=o||i.currentSrc||i.src,a.alt=i.alt||``,n.showModal()})),t(),document.addEventListener(`astro:page-load`,t);</script><script type="module">var e=/^\s*[\$%]\s+/,t=/^\s*[\w.-]+@[\w.~-]+(?::[^\s#$]*)?[#\$]\s+/;function n(n){return e.test(n)||t.test(n)}function r(n){return e.test(n)?n.replace(e,``):t.test(n)?n.replace(t,``):n}function i(e){let t=[];for(let i of e.replace(/\n$/,``).split(`
+`))n(i)&&t.push(r(i));return t.join(`
+`)}function a(e){return e.map(e=>e.replace(/\n$/,``)).join(`
+`)}var o=null,s=e=>{if(!e)return{};let t=e.replaceAll(`&quot;`,`"`).replaceAll(`&#39;`,`'`).replaceAll(`&amp;`,`&`),n={},r=/(\w+)=(?:"([^"]*)"|'([^']*)'|(\S+))/g,i;for(;i=r.exec(t);){let e=i[1],t=i[2]??i[3]??i[4]??``;(e===`title`||e===`cwd`||e===`warn`)&&(n[e]=t)}return n},c=e=>[`bash`,`sh`,`shell`,`zsh`,`console`,`shellsession`].includes(e),l=e=>[`text`,`output`,`log`,`plaintext`].includes(e),u=(e,t)=>{let n=e.querySelector(`code`)??e,r=[...n.querySelectorAll(`.code-line`)],o=r.length?a(r.map(e=>e.textContent||``)):n.textContent||``;return t===`all`?o.replace(/\n$/,``):i(o)},d=(e,t)=>{if(l(t)){e.dataset.codeKind=`output`;return}if(!c(t))return;let r=e.querySelector(`code`);if(!r)return;let i=r.textContent||``;if(!i.split(`
+`).some(e=>n(e))){e.dataset.codeKind=`script`;return}e.dataset.codeKind=`session`,r.innerHTML;let a=i.split(`
+`);a.length&&a[a.length-1]===``&&a.pop(),r.innerHTML=a.map(e=>`<span class="${n(e)?`code-line is-cmd`:`code-line is-out`}">${e.replaceAll(`&`,`&amp;`).replaceAll(`<`,`&lt;`).replaceAll(`>`,`&gt;`)||` `}</span>`).join(``)},f=e=>{if(e.dataset.codeEnhanced===`1`)return;e.dataset.codeEnhanced=`1`;let t=(e.getAttribute(`data-language`)||e.dataset.language||``).toLowerCase(),n=s(e.getAttribute(`data-meta`));d(e,t);let r=document.createElement(`div`);r.className=`code-block`,e.dataset.codeKind&&(r.dataset.codeKind=e.dataset.codeKind),e.parentNode?.insertBefore(r,e),r.appendChild(e);let i=document.createElement(`div`);i.className=`code-head`;let a=document.createElement(`div`);a.className=`code-head-meta`;let o=e.dataset.codeKind||``;if(o===`output`||l(t)){let e=document.createElement(`span`);e.className=`code-pill is-output`,e.textContent=`OUTPUT`,a.appendChild(e)}else if(t){let e=document.createElement(`span`);e.className=`code-pill`,e.textContent=t,a.appendChild(e)}if(n.title){let e=document.createElement(`span`);e.className=`code-title`,e.textContent=n.title,a.appendChild(e)}if(n.cwd){let e=document.createElement(`span`);e.className=`code-cwd`,e.textContent=n.cwd,a.appendChild(e)}if(n.warn){let e=document.createElement(`span`);e.className=`code-warn`,e.textContent=`⚠ ${n.warn}`,a.appendChild(e)}i.appendChild(a);let c=o===`session`?`commands`:`all`,f=document.createElement(`button`);f.type=`button`,f.className=`copy-button`,f.dataset.copy=`1`,f.textContent=c===`commands`?`copy cmds`:`copy`,f.title=c===`commands`?`프롬프트 제외한 명령만 복사`:`전체 복사`,f.addEventListener(`click`,async()=>{try{let t=u(e,c);await navigator.clipboard.writeText(t),f.textContent=`copied`,window.setTimeout(()=>{f.textContent=c===`commands`?`copy cmds`:`copy`},1200)}catch{f.textContent=`fail`,window.setTimeout(()=>{f.textContent=c===`commands`?`copy cmds`:`copy`},1200)}}),i.appendChild(f),r.insertBefore(i,e)},p=()=>{o?.abort(),o=new AbortController,document.querySelectorAll(`.prose pre.astro-code`).forEach(f)};p(),document.addEventListener(`astro:page-load`,p);</script><script type="module" src="/_astro/PostLayout.astro_astro_type_script_index_0_lang.CblaLhR7.js"></script><script type="module">var e=null,t=()=>{let e=document.querySelector(`.post-main .prose`);e&&e.querySelectorAll(`h2[id], h3[id]`).forEach(e=>{if(e.querySelector(`:scope > .heading-anchor`))return;let t=document.createElement(`a`);t.className=`heading-anchor`,t.href=`#${e.id}`,t.textContent=`#`;var n=document.documentElement.lang,r=n===`en`?`Link to this heading`:n===`ja`?`この見出しへのリンク`:n===`zh-Hans`?`此标题的链接`:`이 제목 링크`;t.setAttribute(`aria-label`,r),e.append(t)})},n=()=>{e?.disconnect(),t();let n=document.querySelector(`.post-main .prose`);n&&(e=new MutationObserver(()=>t()),e.observe(n,{childList:!0}))};n(),document.addEventListener(`astro:page-load`,n);</script><script type="module">document.addEventListener(`keydown`,e=>{if(e.key!==`Backspace`||e.metaKey||e.ctrlKey||e.altKey)return;let t=e.target;t instanceof HTMLElement&&([`INPUT`,`TEXTAREA`,`SELECT`].includes(t.tagName)||t.isContentEditable||t.closest(`.term-shell`))||(e.preventDefault(),history.length>1&&history.back())});</script><p class="page-source owner-only" data-page-source-mount hidden></p></main></div><aside data-astro-transition-persist="vim-dock" class="term-dock" id="term-dock" aria-label="웹 터미널" data-collapsed="true" data-check="vimauto-20261112-autohide"><div class="term-dock-resize" id="term-dock-resize" role="separator" aria-orientation="horizontal" aria-label="터미널 높이 조절" title="드래그해서 높이 조절"></div><div class="term-dock-head"><span class="term-dock-title">$ vim</span><div class="term-dock-actions"><button type="button" class="term-dock-lock" id="term-dock-lock" aria-pressed="false" aria-label="터미널 고정 해제됨" title="고정 (호버 없이 펼침 유지)"><svg class="term-dock-lock-icon term-dock-lock-icon--unlocked" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 11V8a4 4 0 0 1 7.5-1.9"></path><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="16" r="1.2" fill="currentColor"></circle></svg><svg class="term-dock-lock-icon term-dock-lock-icon--locked" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 11V8a4 4 0 0 1 8 0v3"></path><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="16" r="1.2" fill="currentColor"></circle></svg><span class="term-dock-lock-label">고정</span></button><span class="owner-only" data-owner-new-post hidden></span><a class="owner-login-quiet" href="#term-login" title="저장소 주인 로그인 (:login)">login</a><a href="/terminal/">전체 화면</a></div></div><section class="term-shell term-shell--panel" data-repo="qkrtjswo03/blog-src" data-base="main" data-variant="panel" data-term-index="sunjae-term-hide-locked"><div class="term-titlebar" aria-hidden="true"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-title">sunjae@github — qkrtjswo03/blog-src</span><span class="term-branch" id="term-branch">main</span></div><div class="term-log" id="term-log" role="log" aria-live="polite" tabindex="0"></div><form class="term-line" id="term-form" autocomplete="off"><span class="ps1" aria-hidden="true"><span class="ps1-user">sunjae</span><span class="ps1-at">@</span><span class="ps1-host">github</span><span class="ps1-path" id="term-cwd">:~</span><span class="ps1-sigil">$</span></span><label class="sr-only" for="term-input">명령</label><input id="term-input" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" placeholder="help"></form><div class="term-editor" id="term-editor" hidden><div class="term-editor-bar"><span id="term-editor-path">-</span><span class="term-editor-state" id="term-editor-state"></span></div><textarea id="term-editor-text" spellcheck="false" aria-label="파일 내용"></textarea><div class="term-editor-actions"><button type="button" class="term-btn" id="term-editor-save">임시 저장 (<span id="term-editor-lines">0</span>줄)</button><button type="button" class="term-btn" id="term-editor-commit">커밋</button><button type="button" class="term-btn" id="term-editor-pr">커밋 후 PR</button><button type="button" class="term-btn term-btn-ghost" id="term-editor-cancel">닫기</button></div></div></section><script type="module" src="/_astro/Terminal.astro_astro_type_script_index_0_lang.CWO35x9q.js"></script></aside></div><script type="module" src="/_astro/Header.astro_astro_type_script_index_0_lang.BfwyXe18.js"></script><script type="module" src="/_astro/Header.astro_astro_type_script_index_1_lang.Cu3oJctK.js"></script><script data-ads-client="ca-pub-6293646207002542">
+      (function () {
+        var scriptEl = document.currentScript;
+        var client = scriptEl && scriptEl.getAttribute('data-ads-client');
+        if (!client || window.__sunjaeAdsLoader) return;
+        window.__sunjaeAdsLoader = true;
+        var armed = false;
+        // 스크립트가 status를 찍기 전에 fill()이 다시 돌아도 같은 ins를 두 번 넣지 않는다.
+        var pushed = typeof WeakSet === 'function' ? new WeakSet() : null;
+
+        function alreadyRequested(node) {
+          if (node.getAttribute('data-adsbygoogle-status')) return true;
+          return !!(pushed && pushed.has(node));
+        }
+
+        // 현재 뷰포트에서 안 보이는 슬롯(display:none, hidden, 폭 0)은 요청하지 않는다.
+        // 조상이 display:none 이면 ins 자신의 display는 block으로 남을 수 있어 위로 올라간다.
+        function slotHidden(node) {
+          var el = node;
+          while (el && el.nodeType === 1) {
+            if (el.hasAttribute('hidden')) return true;
+            if (window.getComputedStyle(el).display === 'none') return true;
+            el = el.parentElement;
+          }
+          if (!node.offsetWidth || node.getBoundingClientRect().width <= 0) return true;
+          return false;
+        }
+
+        function fill() {
+          var nodes = document.querySelectorAll('ins.adsbygoogle');
+          for (var i = 0; i < nodes.length; i++) {
+            var node = nodes[i];
+            if (alreadyRequested(node) || slotHidden(node)) continue;
+            // 빈 push는 DOM에서 아직 안 채워진 첫 ins를 채운다. 숨은 .ad-slot-mid가
+            // 그 요청을 가져가므로, 보이는 슬롯만 element로 지정한다.
+            if (pushed) pushed.add(node);
+            try {
+              (window.adsbygoogle = window.adsbygoogle || []).push({ element: node });
+            } catch (e) {}
+          }
+        }
+
+        function existingSiteScript() {
+          return document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]');
+        }
+
+        function whenScriptReady(cb) {
+          var found = existingSiteScript();
+          if (found) {
+            if (window.adsbygoogle || found.getAttribute('data-nscript') === 'done') {
+              cb();
+              return;
+            }
+            var done = false;
+            var once = function () {
+              if (done) return;
+              done = true;
+              cb();
+            };
+            found.addEventListener('load', once);
+            setTimeout(once, 2500);
+            return;
+          }
+          var s = document.createElement('script');
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+          s.onload = cb;
+          document.head.appendChild(s);
+        }
+
+        function arm() {
+          if (armed) {
+            fill();
+            return;
+          }
+          armed = true;
+          whenScriptReady(fill);
+        }
+
+        document.addEventListener('pointerdown', arm, { capture: true, once: true, passive: true });
+        document.addEventListener('keydown', arm, { capture: true, once: true });
+        document.addEventListener('scroll', arm, { capture: true, once: true, passive: true });
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(function () { arm(); }, { timeout: 4000 });
+        } else {
+          setTimeout(arm, 3500);
+        }
+
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              for (var i = 0; i < entries.length; i++) {
+                if (entries[i].isIntersecting) {
+                  arm();
+                  io.disconnect();
+                  break;
+                }
+              }
+            },
+            { rootMargin: '240px 0px', threshold: 0 },
+          );
+          var watch = function () {
+            document.querySelectorAll('ins.adsbygoogle, [data-ad-lazy]').forEach(function (el) {
+              io.observe(el);
+            });
+          };
+          watch();
+          document.addEventListener('astro:page-load', watch);
+        }
+        document.addEventListener('astro:page-load', function () {
+          if (armed) fill();
+        });
+
+        // 1100px 경계에서 중간 광고와 사이드바 광고가 서로 바뀐다. 새로 보이는 슬롯만 한 번 요청한다.
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(min-width: 1100px)');
+          var onViewport = function () {
+            if (armed) fill();
+          };
+          if (mq.addEventListener) mq.addEventListener('change', onViewport);
+          else if (mq.addListener) mq.addListener(onViewport);
+        }
+      })();
+    </script><script>(function(){const code = "sunjae";
+
+    (function () {
+      var base = 'https://' + code + '.goatcounter.com/counter/';
+      var mem = {};
+      function get(path) {
+        if (mem[path]) return mem[path];
+        var key = 'gc:' + path, hit;
+        try { hit = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (e) {}
+        if (hit && Date.now() - hit.t < 300000) return (mem[path] = Promise.resolve(hit.c));
+        var url = base + encodeURIComponent(path) + '.json';
+        return (mem[path] = fetch(url, { credentials: 'omit', mode: 'cors' })
+          .then(function (r) {
+            if (r.status === 404) return '0';
+            if (!r.ok) return Promise.reject(0);
+            return r.json().then(function (j) {
+              return j && j.count != null ? String(j.count) : '0';
+            });
+          })
+          .then(function (c) { try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), c: c })); } catch (e) {} return c; })
+          .catch(function () { return '0'; }));
+      }
+      function run() {
+        document.querySelectorAll('[data-gc-path]').forEach(function (el) {
+          var out = el.querySelector('[data-gc-count]') || el;
+          get(el.getAttribute('data-gc-path')).then(function (c) {
+            out.textContent = String(c).trim(); el.hidden = false;
+          }, function () { out.textContent = '—'; });
+        });
+      }
+      var boot = function () { run(); };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+      document.addEventListener('astro:page-load', run);
+    })();
+  })();</script><script type="module" src="/_astro/TouchPrefetch.astro_astro_type_script_index_0_lang.BGJ0Gma2.js"></script></body></html>
