@@ -1,0 +1,892 @@
+<!DOCTYPE html><html lang="zh-Hans" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>
+  /* 스플래시 스크립트보다 먼저 칠해, 본문이 한 프레임도 비치지 않게 한다. 사이트 기본 배경과 같다. */
+  html { background: #050b1f; }
+</style><script>
+  (function () {
+    try {
+      var KEY = 'sunjae-web-splash';
+      if (sessionStorage.getItem(KEY) === '1') return;
+      if (window.matchMedia('(display-mode: standalone)').matches) return;
+      if (typeof navigator.standalone === 'boolean' && navigator.standalone) return;
+      var ua = navigator.userAgent || '';
+      if (/bot|crawler|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link preview|linkedinbot|pinterest|redditbot|whatsapp|telegram|discordbot|applebot|googlebot|yandex|baidu|duckduck|semrush|ahrefs|mj12|bytespider/i.test(ua)) {
+        return;
+      }
+
+      sessionStorage.setItem(KEY, '1');
+
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var MIN_VISIBLE_MS = 1100;
+      var FADE_MS = 280;
+      var FORCE_MS = 1500;
+
+      var css =
+        '#sunjae-web-splash{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;margin:0;padding:1.25rem;background:#050b1f;color:#e7eefc;opacity:1;pointer-events:none;}' +
+        '#sunjae-web-splash .ws-inner{display:flex;flex-direction:column;align-items:center;gap:1.25rem;text-align:center;}' +
+        '#sunjae-web-splash .ws-icon{display:block;width:192px;height:192px;border:0;}' +
+        '#sunjae-web-splash .ws-title{margin:0;font:500 1.35rem/1.25 ui-sans-serif,system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:.01em;color:#e7eefc;}' +
+        (reduce ? '' : '#sunjae-web-splash.is-fading{opacity:0;transition:opacity .28s ease;}');
+
+      var style = document.createElement('style');
+      style.id = 'sunjae-web-splash-style';
+      style.textContent = css;
+
+      var el = document.createElement('div');
+      el.id = 'sunjae-web-splash';
+      el.setAttribute('aria-hidden', 'true');
+      el.innerHTML =
+        '<div class="ws-inner">' +
+        '<img class="ws-icon" src="/icons/icon-512.png" width="192" height="192" alt="" fetchpriority="low" decoding="async" />' +
+        '<p class="ws-title">SunJae.Log</p>' +
+        '</div>';
+
+      document.documentElement.appendChild(style);
+      document.documentElement.appendChild(el);
+
+      var gone = false;
+      var dismissing = false;
+
+      function finish() {
+        if (gone) return;
+        gone = true;
+        if (el.parentNode) el.parentNode.removeChild(el);
+        if (style.parentNode) style.parentNode.removeChild(style);
+        document.dispatchEvent(new CustomEvent('sunjae:web-splash-done'));
+      }
+
+      function dismiss() {
+        if (gone || dismissing) return;
+        dismissing = true;
+        if (reduce) {
+          finish();
+          return;
+        }
+        el.classList.add('is-fading');
+        setTimeout(finish, FADE_MS);
+      }
+
+      // 첫 페인트 이후 MIN_VISIBLE_MS 동안 보여 주고 페이드. 같은 기준 FORCE_MS 에는 강제로 걷는다.
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          setTimeout(dismiss, MIN_VISIBLE_MS);
+          setTimeout(dismiss, FORCE_MS);
+        });
+      });
+      setTimeout(dismiss, 2000); // rAF 가 안 올 때의 안전장치
+    } catch (e) {}
+  })();
+</script><style>html{scroll-behavior:smooth;color:#e7eefc;background:#050b1f;font-size:17px}@media (width>=720px){html{font-size:18px}}body{color:#e7eefc;background:#050b1f;min-height:100vh;margin:0;font-family:Pretendard Variable,Pretendard Fallback,Pretendard,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,Segoe UI,sans-serif;line-height:1.8}.skip{position:absolute;top:auto;left:-999px}.skip:focus{z-index:10000;color:#fff;background:#0b1b3f;padding:.4rem .7rem;top:1rem;left:1rem}.app-shell{min-height:100vh}.console{z-index:1;grid-template-columns:minmax(0,1fr);min-height:100vh;display:grid;position:relative}@media (width>=860px){.console{grid-template-columns:272px minmax(0,1fr)}}.console.has-status-rail{grid-template-columns:minmax(0,1fr)}@media (width>=1100px){.console.has-status-rail{grid-template-columns:272px minmax(0,1fr) 280px}}.rail{display:none}@media (width>=860px){.rail{background:#081028eb;border-right:1px solid #94a3b838;flex-direction:column;display:flex}}.page,.main-wrap,main#content{min-width:0}.hero-banner{aspect-ratio:16/5.2;background:#0a1433;border-radius:12px;position:relative;overflow:hidden;container-type:size}@media (width<=860px){.hero-banner{aspect-ratio:16/7.5}}@media (width<=480px){.hero-banner{aspect-ratio:16/9.4}}.hero-stage{width:max(100cqw,177.778cqh);height:max(100cqh,56.25cqw);position:absolute;top:50%;left:0;transform:translateY(-50%)}@media (width<=860px){.hero-stage{left:auto;right:0}}.hero-stage picture{width:100%;height:100%;display:block}.hero-photo{object-fit:fill;width:100%;max-width:none;height:100%;display:block}.k9s-table-wrap{overflow:auto}.term-dock{z-index:40;position:fixed;bottom:0;left:0;right:0}::view-transition-group(*){animation-duration:1ms!important;animation-delay:0s!important}::view-transition-old(*){animation-duration:1ms!important;animation-delay:0s!important}::view-transition-new(*){animation-duration:1ms!important;animation-delay:0s!important}</style><link rel="stylesheet" href="/_astro/fonts.BrohZ-dP.css"><link rel="stylesheet" href="/_astro/global.B8RQBAy6.css"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.DuyOhJjb.js"></script><meta name="theme-color" content="#050b1f"><script>
+  (function () {
+    try {
+      // owner UI only after terminal login as repo owner (set by Terminal)
+      if (localStorage.getItem('owner-mode') === '1') {
+        document.documentElement.setAttribute('data-owner', '1');
+      } else {
+        document.documentElement.removeAttribute('data-owner');
+      }
+    } catch (e) {}
+    try {
+      localStorage.removeItem('theme');
+      document.documentElement.setAttribute('data-theme', 'dark');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+      }
+      // boot 화면이 나올 전체 로드(Motion.astro 와 같은 조건: 움직임 허용 + 이 탭에서 아직 안 봄)에서는
+      // 바탕색만 맞춘다. 본문은 가리지 않아서 LCP 가 boot 가 끝날 때까지 기다리지 않는다.
+      // 봇·크롤러는 boot 를 건너뛴다(WebSplash.astro·Motion.astro 와 같은 UA 목록).
+      try {
+        var bootBot = /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link preview|linkedinbot|pinterest|redditbot|whatsapp|telegram|discordbot|applebot|googlebot|yandex|baidu|duckduck|semrush|ahrefs|mj12|bytespider/i.test(navigator.userAgent || '');
+        if (!bootBot && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && sessionStorage.getItem('sunjae-boot-seen') !== '1') {
+          var root = document.documentElement;
+          var release = function () {
+            root.classList.remove('boot-pending');
+          };
+          root.classList.add('boot-pending');
+          document.addEventListener('sunjae:boot-done', release, { once: true });
+          document.addEventListener('DOMContentLoaded', function () {
+            if (!document.getElementById('boot')) release();
+          });
+          setTimeout(release, 700); // 안전장치: boot 가 멈춰도 표시 클래스는 곧 걷힌다
+        }
+      } catch (e) {}
+      // ClientRouter 이동 때 <html> 속성이 새 문서 것으로 바뀌어 motion·주인 표시가 빠지므로, 교체 전에 새 문서에도 같은 규칙으로 붙인다.
+      if (!window.__sunjaeMotionSwap) {
+        window.__sunjaeMotionSwap = true;
+        document.addEventListener('astro:before-swap', function (event) {
+          var next = event.newDocument && event.newDocument.documentElement;
+          if (!next) return;
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) next.classList.add('motion');
+          try {
+            // 위 data-owner 규칙과 같음: owner-mode 깃발이 있을 때만. 로그아웃하면 깃발이 지워져 붙지 않는다.
+            if (localStorage.getItem('owner-mode') === '1') {
+              next.setAttribute('data-owner', '1');
+              // 확인 표시는 지금 페이지에서 이미 확인된 경우에만 그대로 넘긴다 (로그아웃·확인 실패 시 지금 페이지에서 먼저 지워짐).
+              if (document.documentElement.getAttribute('data-owner-verified') === '1') next.setAttribute('data-owner-verified', '1');
+            } else {
+              next.removeAttribute('data-owner');
+              next.removeAttribute('data-owner-verified');
+            }
+          } catch (e) {}
+        });
+      }
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', '#050b1f');
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+</script><style>
+  html.boot-pending,
+  html.boot-pending body {
+    background: #050b1f;
+  }
+</style><title>把 Velero 备份仓库接到 SeaweedFS S3 · SunJae.Log</title><meta name="description" content="在 Ubuntu 24.04 上的 SeaweedFS 4.05 S3 网关后面接 Velero 备份仓库。用 s3cmd 建桶，再写进 BackupStorageLocation。"><meta name="author" content="qkrtjswo03"><meta name="copyright" content="© 2026 qkrtjswo03. All Rights Reserved."><meta name="license" content="All Rights Reserved"><link rel="canonical" href="https://qkrtjswo03.github.io/zh/blog/seaweedfs-s3-velero-backup/"><link rel="alternate" hreflang="ko" href="https://qkrtjswo03.github.io/blog/seaweedfs-s3-velero-backup/"><link rel="alternate" hreflang="en" href="https://qkrtjswo03.github.io/en/blog/seaweedfs-s3-velero-backup/"><link rel="alternate" hreflang="ja" href="https://qkrtjswo03.github.io/ja/blog/seaweedfs-s3-velero-backup/"><link rel="alternate" hreflang="zh-Hans" href="https://qkrtjswo03.github.io/zh/blog/seaweedfs-s3-velero-backup/"><link rel="alternate" hreflang="x-default" href="https://qkrtjswo03.github.io/blog/seaweedfs-s3-velero-backup/"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="SunJae.Log"><script>
+  function registerSunjaeSw() {
+    if (!('serviceWorker' in navigator)) return;
+    navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(function () {});
+  }
+  registerSunjaeSw();
+  document.addEventListener('astro:page-load', registerSunjaeSw);
+  // 새 배포 확인: 열 때·화면으로 돌아올 때 새 서비스 워커를 찾고, 새 워커가 이 페이지를 넘겨받으면 한 번만 새로고침합니다.
+  (function () {
+    if (!('serviceWorker' in navigator) || window.__sunjaeSwUpdate) return;
+    window.__sunjaeSwUpdate = true;
+    var sw = navigator.serviceWorker;
+    var hadController = !!sw.controller;
+    var lastCheck = 0;
+    var pending = false;
+    var check = function () {
+      if (document.hidden || Date.now() - lastCheck < 30000) return;
+      lastCheck = Date.now();
+      sw.getRegistration('/').then(function (reg) {
+        if (reg) return reg.update();
+      }).catch(function () {});
+    };
+    var typing = function () {
+      var el = document.activeElement;
+      return !!el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+    };
+    var reloadOnce = function () {
+      if (!pending || document.hidden || typing()) return;
+      pending = false;
+      try {
+        var last = Number(sessionStorage.getItem('sunjae-sw-reload') || 0);
+        if (Date.now() - last < 15000) return; // 연속 새로고침 방지
+        sessionStorage.setItem('sunjae-sw-reload', String(Date.now()));
+      } catch (e) {}
+      location.reload();
+    };
+    sw.addEventListener('controllerchange', function () {
+      // 첫 설치(이전 워커 없음)는 새로고침하지 않습니다.
+      if (!hadController) {
+        hadController = true;
+        return;
+      }
+      pending = true;
+      reloadOnce();
+    });
+    // 입력 중이었거나 화면이 꺼져 있었으면, 입력을 마치거나 화면으로 돌아왔을 때 새로고침합니다.
+    document.addEventListener('focusout', function () {
+      setTimeout(reloadOnce, 300);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      reloadOnce();
+      check();
+    });
+    window.addEventListener('load', check);
+    document.addEventListener('astro:page-load', check);
+  })();
+</script><link rel="preload" href="/fonts/pretendard/PretendardVariable.critical.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://www.googletagmanager.com"><link rel="dns-prefetch" href="https://www.googletagmanager.com"><link rel="preconnect" href="https://www.google-analytics.com"><link rel="dns-prefetch" href="https://www.google-analytics.com"><link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin><link rel="dns-prefetch" href="https://pagead2.googlesyndication.com"><link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin><link rel="dns-prefetch" href="https://googleads.g.doubleclick.net"><link rel="preconnect" href="https://tpc.googlesyndication.com" crossorigin><link rel="dns-prefetch" href="https://tpc.googlesyndication.com"><link rel="preload" href="/fonts/jetbrains/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jetbrains/jetbrains-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="alternate" type="application/rss+xml" title="SunJae.Log RSS" href="https://qkrtjswo03.github.io/rss.xml"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="naver-site-verification" content="1852822c3eabd90417fed21892be241192d61531"><meta property="og:type" content="article"><meta property="og:site_name" content="SunJae.Log"><meta property="og:locale" content="zh_CN"><meta property="og:title" content="把 Velero 备份仓库接到 SeaweedFS S3 · SunJae.Log"><meta property="og:description" content="在 Ubuntu 24.04 上的 SeaweedFS 4.05 S3 网关后面接 Velero 备份仓库。用 s3cmd 建桶，再写进 BackupStorageLocation。"><meta property="og:url" content="https://qkrtjswo03.github.io/zh/blog/seaweedfs-s3-velero-backup/"><meta property="og:image" content="https://qkrtjswo03.github.io/og/posts/zh/seaweedfs-s3-velero-backup.png?v=f9a2cbc6"><meta property="og:image:alt" content="把 Velero 备份仓库接到 SeaweedFS S3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="把 Velero 备份仓库接到 SeaweedFS S3 · SunJae.Log"><meta name="twitter:description" content="在 Ubuntu 24.04 上的 SeaweedFS 4.05 S3 网关后面接 Velero 备份仓库。用 s3cmd 建桶，再写进 BackupStorageLocation。"><meta name="twitter:image" content="https://qkrtjswo03.github.io/og/posts/zh/seaweedfs-s3-velero-backup.png?v=f9a2cbc6"><meta name="twitter:image:alt" content="把 Velero 备份仓库接到 SeaweedFS S3"><meta property="article:published_time" content="2026-11-06T14:51:00.000Z"><meta property="article:modified_time" content="2026-11-06T14:51:00.000Z"><meta property="article:author" content="qkrtjswo03"><meta property="article:tag" content="SeaweedFS"><meta property="article:tag" content="Velero"><meta property="article:tag" content="S3"><meta property="article:tag" content="Backup"><meta property="article:tag" content="Kubernetes"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6293646207002542" crossorigin="anonymous"></script><script async data-goatcounter="https://sunjae.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script><script>(function(){const measurementId = "G-K5MXV5N23K";
+
+    // 블로그 주인 방문은 GA4에 세지 않는다.
+    // 주인 모드(owner-mode)이거나 'sjlog:ga-optout' 깃발이 있으면 gtag.js를 아예 불러오지 않는다.
+    // 휴대폰 등 다른 기기는 아무 페이지에 ?ga-optout=1 로 한 번 들어오면 제외되고, ?ga-optout=0 이면 다시 집계된다.
+    (function () {
+      var OPTOUT = 'sjlog:ga-optout';
+      var disableKey = 'ga-disable-' + measurementId;
+      var optedOut = false;
+      try {
+        var url = new URL(window.location.href);
+        var param = url.searchParams.get('ga-optout');
+        if (param === '1') localStorage.setItem(OPTOUT, '1');
+        else if (param === '0') localStorage.removeItem(OPTOUT);
+        if (param !== null) {
+          url.searchParams.delete('ga-optout');
+          history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+        }
+        if (localStorage.getItem('owner-mode') === '1') localStorage.setItem(OPTOUT, '1');
+        optedOut = localStorage.getItem(OPTOUT) === '1';
+      } catch (e) {}
+      // 이 페이지에서 주인 확인이 끝나면 이후 전송도 막는다.
+      document.addEventListener('blog:owner-session', function (event) {
+        if (!event.detail || !event.detail.ok) return;
+        try {
+          localStorage.setItem(OPTOUT, '1');
+        } catch (e) {}
+        window[disableKey] = true;
+      });
+      if (optedOut) {
+        window[disableKey] = true;
+        return;
+      }
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+      document.head.appendChild(tag);
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', measurementId);
+    })();
+  })();</script><script type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"把 Velero 备份仓库接到 SeaweedFS S3","description":"在 Ubuntu 24.04 上的 SeaweedFS 4.05 S3 网关后面接 Velero 备份仓库。用 s3cmd 建桶，再写进 BackupStorageLocation。","datePublished":"2026-11-06T14:51:00.000Z","dateModified":"2026-11-06T14:51:00.000Z","inLanguage":"zh-Hans","author":{"@type":"Person","name":"qkrtjswo03","url":"https://qkrtjswo03.github.io/about/"},"publisher":{"@type":"Person","name":"qkrtjswo03","url":"https://qkrtjswo03.github.io"},"mainEntityOfPage":"https://qkrtjswo03.github.io/zh/blog/seaweedfs-s3-velero-backup/","url":"https://qkrtjswo03.github.io/zh/blog/seaweedfs-s3-velero-backup/","image":"https://qkrtjswo03.github.io/og/posts/zh/seaweedfs-s3-velero-backup.png?v=f9a2cbc6","isAccessibleForFree":true,"keywords":"SeaweedFS, Velero, S3, Backup, Kubernetes"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://qkrtjswo03.github.io/zh/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://qkrtjswo03.github.io/zh/blog/"},{"@type":"ListItem","position":3,"name":"把 Velero 备份仓库接到 SeaweedFS S3","item":"https://qkrtjswo03.github.io/zh/blog/seaweedfs-s3-velero-backup/"}]}]</script><style>.astro-route-announcer{clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;top:0;left:0;overflow:hidden}@keyframes astroFadeInOut{0%{opacity:1}to{opacity:0}}@keyframes astroFadeIn{0%{opacity:0;mix-blend-mode:plus-lighter}to{opacity:1;mix-blend-mode:plus-lighter}}@keyframes astroFadeOut{0%{opacity:1;mix-blend-mode:plus-lighter}to{opacity:0;mix-blend-mode:plus-lighter}}@keyframes astroSlideFromRight{0%{transform:translate(100%)}}@keyframes astroSlideFromLeft{0%{transform:translate(-100%)}}@keyframes astroSlideToRight{to{transform:translate(100%)}}@keyframes astroSlideToLeft{to{transform:translate(-100%)}}@media (prefers-reduced-motion){::view-transition-group(*){animation:none!important}::view-transition-old(*){animation:none!important}::view-transition-new(*){animation:none!important}[data-astro-transition-scope]{animation:none!important}}.rail-visitors{color:var(--ink-soft);font-family:var(--mono);font-variant-numeric:tabular-nums;opacity:.85;overflow-wrap:anywhere;margin:0;font-size:.66rem;line-height:1.3}.rail-visitors[hidden]{display:none}@media (prefers-reduced-motion:no-preference){.rail-visitors{animation:.35s ease-out both rail-visitors-in}@keyframes rail-visitors-in{0%{opacity:0}to{opacity:.85}}}
+.reading-progress[data-astro-cid-kw4rgypl]{top:var(--header-h,0px);z-index:40;pointer-events:none;background:0 0;width:100%;max-width:100%;height:3px;position:fixed;left:0;right:0;overflow:hidden}.reading-progress-fill[data-astro-cid-kw4rgypl]{background:linear-gradient(90deg, var(--accent), var(--accent-ink));width:100%;height:100%;box-shadow:0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);transform-origin:0;will-change:transform;transition:transform 90ms linear;display:block;transform:scaleX(0)}@media (prefers-reduced-motion:reduce){.reading-progress-fill[data-astro-cid-kw4rgypl]{will-change:auto;transition:none}}.read-resume[data-astro-cid-wd5qxze7]{left:50%;bottom:calc(var(--term-dock-collapsed-h,2.4rem) + .55rem + env(safe-area-inset-bottom,0px));z-index:24;border:1px solid color-mix(in srgb, var(--cyan) 40%, var(--line));max-width:min(20rem,100vw - 1.5rem);font-family:var(--mono);color:var(--ink-soft);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:#07101fe0;border-radius:999px;align-items:center;gap:.3rem;padding:.18rem .28rem .18rem .55rem;font-size:.68rem;line-height:1.2;display:inline-flex;position:fixed;transform:translate(-50%);box-shadow:0 0 0 1px #22d3ee1a,0 6px 16px #02081859}.read-resume[data-astro-cid-wd5qxze7][hidden]{display:none!important}.read-resume-msg[data-astro-cid-wd5qxze7]{color:#e8f3ff;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.read-resume-msg[data-astro-cid-wd5qxze7]:before{content:"$ ";color:var(--cyan)}.read-resume-go[data-astro-cid-wd5qxze7],.read-resume-dismiss[data-astro-cid-wd5qxze7]{border:1px solid color-mix(in srgb, var(--cyan) 40%, var(--line));color:var(--cyan);font:inherit;cursor:pointer;background:#08142ab3;border-radius:999px;padding:.12rem .4rem}.read-resume-go[data-astro-cid-wd5qxze7]:hover,.read-resume-dismiss[data-astro-cid-wd5qxze7]:hover{filter:brightness(1.15)}.read-resume-dismiss[data-astro-cid-wd5qxze7]{min-width:1.5rem;color:var(--ink-soft);padding-inline:.35rem}.prose img,.hero img{cursor:zoom-in}.img-zoom{width:100vw;max-width:none;height:100vh;max-height:none;color:inherit;background:#040a12e0;border:0;margin:0;padding:0}.img-zoom::backdrop{background:0 0}.img-zoom[open]{cursor:zoom-out;place-items:center;display:grid}.img-zoom img{object-fit:contain;border:1px solid var(--line,#334);background:var(--bg-muted,#0b1520);cursor:zoom-out;border-radius:4px;width:auto;max-width:min(96vw,1400px);height:auto;max-height:92vh;display:block;box-shadow:0 12px 48px #00000073}
+</style><script type="module" src="/_astro/page.I2sg3Kaz.js"></script></head><body><script type="module" src="/_astro/ReadingMarks.astro_astro_type_script_index_0_lang.DuQl9lIq.js"></script><div class="boot" id="boot" hidden><p class="boot-line" data-boot-line hidden>sunjae@k8s:~$ boot</p><p class="boot-line" data-boot-line hidden>sync posts</p><p class="boot-line" data-boot-line hidden>mount k9s</p><p class="boot-line boot-line is-ready" data-boot-line hidden>Ready</p></div><canvas class="matrix-rain" id="matrix-rain" aria-hidden="true"></canvas><button type="button" class="to-top" id="to-top" hidden aria-label="맨 위로">↑</button><script type="module" src="/_astro/Motion.astro_astro_type_script_index_0_lang.BE1t6Gva.js"></script><script type="module">var e=e=>e instanceof HTMLElement&&(e.tagName===`INPUT`||e.tagName===`TEXTAREA`||e.tagName===`SELECT`||e.isContentEditable||!!e.closest(`.term-shell, .term-editor`));document.addEventListener(`keydown`,t=>{if(t.key!==`/`||t.metaKey||t.ctrlKey||t.altKey||e(t.target))return;let n=document.querySelector(`#q`);if(n){t.preventDefault(),t.stopPropagation(),n.focus(),n.select();return}let r=location.pathname.match(/^\/(en|ja|zh)(?:\/|$)/),i=r?`/${r[1]}/search/`:`/search/`;document.querySelector(`.k9s-frame`)&&document.querySelector(`.k9s-frame input`)||(t.preventDefault(),location.assign(i))},!0);</script><!-- Token copy is filled client-side so visitors/crawlers never see it in static HTML. --><!-- 잠긴 글 슬러그는 페이지에 넣지 않습니다. 주인은 토큰 확인 뒤에만 소스 저장소에서 목록을 받습니다. --><dialog data-astro-transition-persist="lock-dialog" class="post-lock-dialog" id="owner-lock-dialog" data-repo="qkrtjswo03/blog-src" aria-labelledby="owner-lock-title"></dialog><script type="module" src="/_astro/LockGate.astro_astro_type_script_index_0_lang.C3yf-w7h.js"></script><a class="skip" href="#content">跳到正文</a><div class="app-shell has-term-dock"><div class="console is-post"><aside class="rail"><div class="rail-head"><a class="brand" href="/zh/" aria-label="sunjae@k8s:~$ SunJae.Log"><span class="ps1"><span class="ps1-user">sunjae</span><span class="ps1-at">@</span><span class="ps1-host">k8s</span><span class="ps1-path">:~</span><span class="ps1-sigil">$</span></span><span class="caret" aria-hidden="true"></span></a><nav class="lang-switch lang-switch-bar" aria-label="Language"><a href="/blog/seaweedfs-s3-velero-backup/" lang="ko" hreflang="ko">KO</a><a href="/en/blog/seaweedfs-s3-velero-backup/" lang="en" hreflang="en">EN</a><a href="/ja/blog/seaweedfs-s3-velero-backup/" lang="ja" hreflang="ja">JA</a><a href="/zh/blog/seaweedfs-s3-velero-backup/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">ZH</a></nav><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span><span class="sr-only">菜单</span></button></div><div class="rail-body" id="site-nav"><div class="rail-intro"><p class="rail-title"><a href="/zh/">SunJae.Log</a></p><nav class="lang-switch" aria-label="Language"><a href="/blog/seaweedfs-s3-velero-backup/" lang="ko" hreflang="ko">KO</a><a href="/en/blog/seaweedfs-s3-velero-backup/" lang="en" hreflang="en">EN</a><a href="/ja/blog/seaweedfs-s3-velero-backup/" lang="ja" hreflang="ja">JA</a><a href="/zh/blog/seaweedfs-s3-velero-backup/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">ZH</a></nav><a class="repo-link" href="https://github.com/qkrtjswo03?tab=repositories" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5v-9Z"></path><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 11.2V20M4.2 7.7 12 11.2l7.8-3.5"></path></svg>仓库</a></div><nav class="site-nav" aria-label="主导航"><a href="/zh/blog/" aria-current="page" title="글" data-astro-prefetch="viewport"><span class="nav-cmd">get posts</span><span class="nav-cursor" aria-hidden="true">▌</span><span class="nav-ko">文章</span></a><a href="/projects/" title="프로젝트" data-astro-prefetch="viewport"><span class="nav-cmd">get projects</span><span class="nav-ko">项目</span></a><a href="/archive/" title="시리즈 모음" data-astro-prefetch="viewport"><span class="nav-cmd">get series</span><span class="nav-ko">系列</span></a><a href="/about/" title="소개" data-astro-prefetch="viewport"><span class="nav-cmd">describe me</span><span class="nav-ko">关于</span></a></nav><div class="rail-foot"><nav class="rail-links" aria-label="页脚"><a href="/about/">关于</a><a href="/license/">版权</a><a href="/privacy/">隐私</a><a href="/contact/">联系</a><a href="/rss.xml">RSS</a></nav><p class="rail-status"><span class="status-dot" aria-hidden="true"></span><span class="status-word">Ready</span><span class="dim">© 2026 qkrtjswo03 · All Rights Reserved</span></p><div class="rail-uptime" title="uptime는 블로그 시작일(2026-11-03)부터 이 빌드 시각까지 경과한 일수입니다. last deploy는 빌드 시각(Asia/Seoul)입니다."><div class="rail-uptime-row"><p class="rail-uptime-kicker">$ uptime</p><p class="rail-uptime-value"><span class="rail-uptime-dot" aria-hidden="true"></span><span>45d</span></p></div><p class="rail-uptime-deploy">last deploy 2026-12-18 22:46 KST</p></div><p class="rail-visitors" data-gc-visitors="sunjae" aria-label="今日与累计阅读" hidden>今日 <span data-gc-today>0</span> · 累计 <span data-gc-total>0</span></p><script type="module">var e=null;function t(){return new Intl.DateTimeFormat(`en-CA`,{timeZone:`Asia/Seoul`,year:`numeric`,month:`2-digit`,day:`2-digit`}).format(new Date)}async function n(e,t){let n=await fetch(`${e}TOTAL.json${t}`,{credentials:`omit`,mode:`cors`});if(!n.ok)throw Error(String(n.status));let r=await n.json();if(r==null||r.count==null)throw Error(`no count`);let i=String(r.count).trim();if(!i||i.length>16)throw Error(`bad count`);return i}function r(r){let i=t(),a=`gc:visitors:${i}`;try{let e=JSON.parse(sessionStorage.getItem(a)||`null`);if(e&&Date.now()-e.t<3e5&&e.c?.today!=null&&e.c?.total!=null)return Promise.resolve(e.c)}catch{}if(e)return e;let o=`https://${r}.goatcounter.com/counter/`;return e=Promise.all([n(o,``),n(o,`?start=${i}&end=${i}`)]).then(([e,t])=>{if(/^[0\s.,]*$/.test(e))throw Error(`empty total`);let n={today:t,total:e};try{sessionStorage.setItem(a,JSON.stringify({t:Date.now(),c:n}))}catch{}return n}).finally(()=>{e=null})}function i(){document.querySelectorAll(`[data-gc-visitors]`).forEach(e=>{let t=e.getAttribute(`data-gc-visitors`);t&&r(t).then(t=>{let n=e.querySelector(`[data-gc-today]`),r=e.querySelector(`[data-gc-total]`);n&&r&&(n.textContent=t.today,r.textContent=t.total,e.hidden=!1)},()=>{e.hidden=!0})})}i(),document.addEventListener(`astro:page-load`,i);</script></div></div></aside><main id="content" class="page"><div class="reading-progress" aria-hidden="true" data-check="readprog-20261112-toc" data-astro-cid-kw4rgypl><span class="reading-progress-fill" data-astro-cid-kw4rgypl></span></div><script type="module">var e=new AbortController,t=()=>{e.abort(),e=new AbortController;let{signal:t}=e,n=document.querySelector(`.reading-progress-fill`),r=document.querySelector(`.post-main .prose`);if(!n||!r)return;let i=!1,a=()=>{i=!1;let e=r.getBoundingClientRect(),t=e.top+window.scrollY,a=Math.max(1,e.height-window.innerHeight*.6),o=(window.scrollY-t+window.innerHeight*.3)/a;n.style.transform=`scaleX(${Math.min(1,Math.max(0,o))})`},o=()=>{i||(i=!0,requestAnimationFrame(a))};if(window.addEventListener(`scroll`,o,{passive:!0,signal:t}),window.addEventListener(`resize`,o,{passive:!0,signal:t}),a(),!window.matchMedia(`(prefers-reduced-motion: reduce)`).matches&&`IntersectionObserver`in window){let e=new IntersectionObserver(t=>{for(let n of t)n.isIntersecting&&(n.target.classList.add(`is-scanning`),e.unobserve(n.target))},{threshold:.5});document.querySelectorAll(`.prose figure`).forEach(t=>{t.querySelector(`img[src*="/images/blog/"][src$=".png"]`)&&(t.classList.add(`diagram-scan`),e.observe(t))}),t.addEventListener(`abort`,()=>e.disconnect())}};t(),document.addEventListener(`astro:page-load`,t);</script><div class="read-resume" data-read-resume data-check="readfix-20261116" data-resume-template="已读 {pct}%，继续" hidden data-astro-cid-wd5qxze7><span class="read-resume-msg" data-read-resume-msg data-astro-cid-wd5qxze7>继续阅读</span><button type="button" class="read-resume-go" data-read-resume-go data-astro-cid-wd5qxze7>继续阅读</button><button type="button" class="read-resume-dismiss" data-read-resume-dismiss aria-label="关闭" title="esc" data-astro-cid-wd5qxze7>×</button></div><script type="module" src="/_astro/ReadingResume.astro_astro_type_script_index_0_lang.BjxWr8OG.js"></script><script type="module">var e=[],t=!1,n=e=>{let{wrap:t,outer:n,hint:r}=e,i=t.scrollWidth>t.clientWidth+2;t.classList.toggle(`is-scrollable`,i),n.classList.toggle(`is-scrollable`,i),r.hidden=!i;let a=t.scrollWidth-t.clientWidth;t.classList.toggle(`is-at-end`,!i||t.scrollLeft>=a-2),t.classList.toggle(`is-at-start`,!i||t.scrollLeft<=2)},r=()=>{e.forEach(n)},i=()=>{e=[],document.querySelectorAll(`.console.is-post .post-main .md-body table, .console.is-post .prose.md-body table`).forEach(t=>{if(t.classList.contains(`k9s-table`)||t.closest(`.k9s, .k9s-table-wrap`))return;let r=t.closest(`.md-table-scroll`),i=t.closest(`.md-table-scroll-outer`),a=i?.querySelector(`.md-table-scroll-hint`)??null;if(!r||!i||!a){if(t.closest(`.md-table-scroll`))return;if(i=document.createElement(`div`),i.className=`md-table-scroll-outer`,r=document.createElement(`div`),r.className=`md-table-scroll`,r.setAttribute(`data-check`,`readfix-20261116`),r.setAttribute(`role`,`region`),r.setAttribute(`tabindex`,`0`),r.setAttribute(`aria-label`,`표, 옆으로 밀어 보기`),a=document.createElement(`p`),a.className=`md-table-scroll-hint`,a.hidden=!0,a.textContent=`← 옆으로 밀어 보기 →`,t.parentNode?.insertBefore(i,t),r.appendChild(t),i.appendChild(r),i.appendChild(a),r.addEventListener(`scroll`,()=>{let e=r.scrollWidth-r.clientWidth;r.classList.toggle(`is-at-end`,r.scrollLeft>=e-2),r.classList.toggle(`is-at-start`,r.scrollLeft<=2)},{passive:!0}),typeof ResizeObserver==`function`){let i=r,a=new ResizeObserver(()=>{let t=e.find(e=>e.wrap===i);t&&n(t)});a.observe(r),a.observe(t)}}let o={wrap:r,table:t,outer:i,hint:a};e.push(o),n(o)})};i(),document.addEventListener(`astro:page-load`,i),t||(t=!0,window.addEventListener(`resize`,r,{passive:!0}));</script><article class="post-layout" data-copy-guard data-copy-open><header class="post-header"><div class="post-crumbrow"><nav class="post-crumb" aria-label="路径"><a href="/zh/blog/">SunJae.Log</a><span class="sep" aria-hidden="true">/</span><span>Kubernetes</span><span class="sep" aria-hidden="true">/</span><em aria-current="page">把 Velero 备份仓库接到 SeaweedFS S3</em></nav><button type="button" class="post-wide-btn" data-post-wide aria-pressed="false" title="切换正文宽度"><span aria-hidden="true">↔</span> 页面宽度</button></div><h1>把 Velero 备份仓库接到 SeaweedFS S3</h1><p class="post-byline"><span class="post-av" aria-hidden="true">S</span><strong>SunJae</strong><span class="dot" aria-hidden="true"></span><span class="meta-item">发布 <time class="meta-mono" datetime="2026-11-06T14:51:00.000Z">2026.11.06</time></span><span class="meta-item meta-mono">22 分钟</span><span class="meta-item meta-mono" data-gc-path="/zh/blog/seaweedfs-s3-velero-backup/" hidden>阅读 <span data-gc-count>—</span></span><span class="post-lock-badge is-open" role="status" title="公开文章"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0"></path></svg>公开</span></p><p class="lede">在 Ubuntu 24.04 上的 SeaweedFS 4.05 S3 网关后面接 Velero 备份仓库。用 s3cmd 建桶，再写进 BackupStorageLocation。</p><details class="post-fold"><summary>目录</summary><nav class="toc toc-preview" data-post-toc data-toc-variant="preview" aria-label="本页内容"><p>本页内容</p><ol><li><a href="#1-组成" data-toc-link data-toc-slug="1-组成">1. 组成</a></li><li><a href="#2-安装-seaweedfs" data-toc-link data-toc-slug="2-安装-seaweedfs">2. 安装 SeaweedFS</a></li><li class="toc-sub"><a href="#21-软件包" data-toc-link data-toc-slug="21-软件包">2.1 软件包</a></li><li class="toc-sub"><a href="#22-二进制" data-toc-link data-toc-slug="22-二进制">2.2 二进制</a></li><li class="toc-sub"><a href="#23-服务账号和数据目录" data-toc-link data-toc-slug="23-服务账号和数据目录">2.3 服务账号和数据目录</a></li><li><a href="#3-s3-iam-配置" data-toc-link data-toc-slug="3-s3-iam-配置">3. S3 IAM 配置</a></li><li><a href="#4-systemd-服务" data-toc-link data-toc-slug="4-systemd-服务">4. systemd 服务</a></li><li><a href="#5-用-s3cmd-验证桶" data-toc-link data-toc-slug="5-用-s3cmd-验证桶">5. 用 s3cmd 验证桶</a></li><li><a href="#6-接入-velero" data-toc-link data-toc-slug="6-接入-velero">6. 接入 Velero</a></li><li><a href="#7-认证密钥问题备忘" data-toc-link data-toc-slug="7-认证密钥问题备忘">7. 认证密钥问题备忘</a></li><li class="toc-sub"><a href="#71-在-job-里写入密钥时用-weed-shell不用-curl" data-toc-link data-toc-slug="71-在-job-里写入密钥时用-weed-shell不用-curl">7.1 在 Job 里写入密钥时，用 weed shell，不用 curl</a></li><li><a href="#8-扩到多节点拆开-mastervolumefilers3" data-toc-link data-toc-slug="8-扩到多节点拆开-mastervolumefilers3">8. 扩到多节点：拆开 Master、Volume、Filer、S3</a></li><li><a href="#9-放到-kubernetes-里helm-all-in-one" data-toc-link data-toc-slug="9-放到-kubernetes-里helm-all-in-one">9. 放到 Kubernetes 里：Helm All-in-One</a></li><li><a href="#10-小结" data-toc-link data-toc-slug="10-小结">10. 小结</a></li></ol></nav><script type="module">var e=null,t=e=>{let t=e.trim();if(!t)return null;let n=Number.parseFloat(t);if(!Number.isFinite(n))return null;if(t.endsWith(`rem`)||t.endsWith(`em`)){let e=Number.parseFloat(getComputedStyle(document.documentElement).fontSize);return n*(Number.isFinite(e)&&e>0?e:16)}return n},n=()=>{let e=document.querySelector(`.rail`);if(e){let t=getComputedStyle(e);if((t.position===`sticky`||t.position===`fixed`)&&(t.top===`0px`||t.top===`0`)){let t=(e.querySelector(`.rail-head`)??e).getBoundingClientRect().height;if(t>0)return t+14}}let n=t(getComputedStyle(document.documentElement).getPropertyValue(`--header-h`));return(n!=null&&n>0?n:0)+14},r=()=>window.matchMedia(`(prefers-reduced-motion: reduce)`).matches,i=e=>{e.classList.add(`is-toc-flash`),window.setTimeout(()=>e.classList.remove(`is-toc-flash`),1100)},a=(e,{push:t=!0}={})=>{let a=document.getElementById(e);if(!a)return!1;let o=a.getBoundingClientRect().top+window.scrollY-n();if(window.scrollTo({top:Math.max(0,o),behavior:r()?`auto`:`smooth`}),t){let t=`${location.pathname}${location.search}#${e}`;history.pushState(null,``,t)}return i(a),document.querySelectorAll(`[data-toc-link]`).forEach(t=>{t.classList.toggle(`is-active`,t.dataset.tocSlug===e)}),!0},o=()=>{e?.abort(),e=new AbortController;let{signal:t}=e,i=[...document.querySelectorAll(`[data-toc-link]`)];if(i.length===0)return;document.addEventListener(`click`,e=>{let t=e.target?.closest?.(`[data-toc-link]`);if(!t)return;let n=t.dataset.tocSlug;n&&(e.preventDefault(),a(n))},{signal:t});let o=[...new Set(i.map(e=>e.dataset.tocSlug).filter(Boolean))].map(e=>document.getElementById(e)).filter(e=>!!e),s=``,c=e=>{if(e===s)return;s=e,i.forEach(t=>t.classList.toggle(`is-active`,t.dataset.tocSlug===e));let t=document.querySelector(`[data-toc-follow]`),n=window.matchMedia(`(min-width: 1100px) and (max-width: 1679px)`).matches&&t?.classList.contains(`is-open`);if(!window.matchMedia(`(min-width: 1680px)`).matches&&!n)return;let a=document.querySelector(`.post-side [data-post-toc]`),o=a?.querySelector(`[data-toc-link].is-active`);o&&a&&o.scrollIntoView({block:`nearest`,inline:`nearest`,behavior:r()?`auto`:`smooth`})},l=()=>{let e=n()+8,t=o[0];for(let n of o)n.getBoundingClientRect().top-e<=0&&(t=n);t?.id&&c(t.id)};if(`IntersectionObserver`in window&&o.length){let e=new IntersectionObserver(e=>{let t=e.filter(e=>e.isIntersecting).sort((e,t)=>e.boundingClientRect.top-t.boundingClientRect.top)[0]?.target;t?.id&&c(t.id)},{rootMargin:`-${n()}px 0px -55% 0px`,threshold:[0,.1,1]});o.forEach(t=>e.observe(t)),t.addEventListener(`abort`,()=>e.disconnect())}let u=!1,d=()=>{u||(u=!0,requestAnimationFrame(()=>{u=!1,l()}))};window.addEventListener(`scroll`,d,{passive:!0,signal:t}),window.addEventListener(`resize`,d,{passive:!0,signal:t});let f=decodeURIComponent(location.hash.replace(/^#/,``));f&&document.getElementById(f)?window.requestAnimationFrame(()=>a(f,{push:!1})):o[0]&&c(o[0].id)},s=()=>{let e=document.querySelector(`[data-toc-follow]`),t=e?.querySelector(`.toc-follow-toggle`);if(!e||!t||t.dataset.bound===`1`)return;t.dataset.bound=`1`;let n=()=>window.matchMedia(`(min-width: 1100px) and (max-width: 1679px)`).matches,r=n=>{e.classList.toggle(`is-open`,n),t.setAttribute(`aria-expanded`,n?`true`:`false`)};t.addEventListener(`click`,t=>{t.stopPropagation(),n()&&r(!e.classList.contains(`is-open`))}),document.addEventListener(`pointerdown`,t=>{if(!n()||!e.classList.contains(`is-open`))return;let i=t.target;i instanceof Node&&e.contains(i)||r(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&r(!1)}),e.querySelectorAll(`[data-toc-link]`).forEach(e=>{e.addEventListener(`click`,()=>{n()&&r(!1)})}),window.matchMedia(`(min-width: 1100px) and (max-width: 1679px)`).addEventListener(`change`,e=>{e.matches||r(!1)})};o(),s(),document.addEventListener(`astro:page-load`,o),document.addEventListener(`astro:page-load`,s);</script></details><div class="list-head post-owner-row"><div class="owner-actions" data-owner-post-actions hidden></div><script type="module" src="/_astro/InlineEditor.astro_astro_type_script_index_0_lang.BgB-uLUQ.js"></script></div></header><div class="post-main"><p class="post-lock-pending" data-locked-pending hidden>这篇文章未公开。正文仅仓库所有者可以阅读。</p><p class="post-lock-deploy" data-lock-deploy hidden></p><div class="post-lock-body" data-post-lock-body data-baked-locked="0"><aside class="verify-box" aria-label="验证条件"><p class="verify-box-kicker">验证条件</p><dl class="verify-box-grid"><div><dt>测试版本</dt><dd><ul class="verify-box-versions"><li>SeaweedFS 4.05</li><li>Ubuntu 24.04</li><li>s3cmd 2.4.0</li></ul></dd></div><div><dt>环境</dt><dd>Ubuntu 24.04 虚拟机加 Kubernetes 上的 Velero</dd></div><div><dt>验证时间</dt><dd><time datetime="2026-05-01">2026-05</time></dd></div><div class="verify-box-conclusion"><dt>结论</dt><dd>在 SeaweedFS S3 网关（8333）上放好 IAM 配置，再让 Velero Secret 和 BackupStorageLocation 的 s3Url、bucket 对上，备份对象就会进桶。</dd></div></dl></aside><div class="prose md-body" data-locked-prose><p>想把 Velero 的备份仓库放在外部 S3 兼容存储上时，可以用单个二进制跑起 <strong>SeaweedFS</strong>，走它的 S3 网关。这篇记的是在 Ubuntu 24.04 上安装 SeaweedFS 4.05、用 s3cmd 建桶、再接到 Velero 的过程。</p>
+<blockquote>
+<p>主机 IP、Access Key、Secret Key 都是占位符。把环境里的值填进 <code>&lt;NODE_IP&gt;</code>、<code>CHANGE_ME_ACCESS_KEY</code>、<code>CHANGE_ME_SECRET_KEY</code>。不要把真实密钥留在文档或仓库里。</p>
+</blockquote>
+<h2 id="1-组成">1. 组成</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS</td>
+<td>Ubuntu 24.04</td>
+</tr>
+<tr>
+<td>SeaweedFS</td>
+<td>4.05</td>
+</tr>
+<tr>
+<td>用途</td>
+<td>Velero 备份存储后端（S3 兼容）</td>
+</tr>
+<tr>
+<td>S3 端口</td>
+<td>8333</td>
+</tr>
+<tr>
+<td>Master</td>
+<td>9333</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>8080</td>
+</tr>
+</tbody>
+</table>
+<p>安装顺序如下。</p>
+<ol>
+<li>安装必要的包</li>
+<li>安装 SeaweedFS 二进制</li>
+<li>准备服务账号和目录</li>
+<li>配置 S3（IAM）</li>
+<li>注册 systemd 服务</li>
+<li>确认 S3 有响应</li>
+<li>用 s3cmd 客户端验证</li>
+<li>接入 Velero，配置 BackupStorageLocation</li>
+<li>做一次备份测试</li>
+</ol>
+<h2 id="2-安装-seaweedfs">2. 安装 SeaweedFS</h2>
+<h3 id="21-软件包">2.1 软件包</h3>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">apt</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">apt</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -y</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> jq</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> curl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> wget</span></span></code></pre>
+<h3 id="22-二进制">2.2 二进制</h3>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">wget</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> https://github.com/seaweedfs/seaweedfs/releases/download/4.05/linux_amd64.tar.gz</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">tar</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -xzf</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> linux_amd64.tar.gz</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">mv</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> weed</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /usr/local/bin/</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">chmod</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> +x</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /usr/local/bin/weed</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">weed</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> version</span></span></code></pre>
+<p>输出示例：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>version 30GB 4.05 87b71029f75efc2fe6f1bcf12a3f129127f04e90 linux amd64</span></span></code></pre>
+<h3 id="23-服务账号和数据目录">2.3 服务账号和数据目录</h3>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> useradd</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -r</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -s</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /usr/sbin/nologin</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> seaweed</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> mkdir</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -p</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /data/seaweed</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> chown</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -R</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> seaweed:seaweed</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /data/seaweed</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">id</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> seaweed</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ls</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -ld</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /data/seaweed</span></span></code></pre>
+<aside class="ad-slot ad-slot-mid" data-ad-lazy><p class="ad-label"><span data-lang="ko">광고</span><span data-lang="en">Ad</span><span data-lang="ja">広告</span><span data-lang="zh">广告</span></p><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-6293646207002542" data-ad-format="fluid" data-ad-layout="in-article" data-ad-slot="5611134808"></ins></aside><h2 id="3-s3-iam-配置">3. S3 IAM 配置</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> mkdir</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -p</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /etc/seaweedfs</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> vi</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /etc/seaweedfs/s3.conf</span></span></code></pre>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "identities"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"velero"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "credentials"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "accessKey"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"CHANGE_ME_ACCESS_KEY"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "secretKey"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"CHANGE_ME_SECRET_KEY"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ],</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "actions"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">        "Admin"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">        "Read"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">        "Write"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">        "List"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> chown</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> seaweed:seaweed</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /etc/seaweedfs/s3.conf</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> chmod</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 600</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /etc/seaweedfs/s3.conf</span></span></code></pre>
+<h2 id="4-systemd-服务">4. systemd 服务</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> vi</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> /etc/systemd/system/seaweedfs.service</span></span></code></pre>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="ini"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">[Unit]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">Description</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=SeaweedFS</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">After</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=network.target</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">[Service]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">User</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=seaweed</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">Group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=seaweed</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">Type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=simple</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ExecStart</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=/usr/local/bin/weed server \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ip</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&lt;NODE_IP&gt; \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">dir</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=/data/seaweed \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">volume.max</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=1000 \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -s3 \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">s3.config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=/etc/seaweedfs/s3.conf</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">Restart</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=always</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">RestartSec</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=5</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">LimitNOFILE</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=65535</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">[Install]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">WantedBy</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=multi-user.target</span></span></code></pre>
+<aside class="tech-callout tech-callout-impact" role="note"><p class="tech-callout-label"><span data-lang="ko">영향 범위</span><span data-lang="en">Impact</span><span data-lang="ja">影響範囲</span><span data-lang="zh">影响范围</span></p><p>seaweedfs 单元会重启。期间 S3（8333）、Master、Volume 端口可能短暂不可达。</p></aside>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash" data-meta="warn=&quot;重启 seaweedfs 的 systemd 单元&quot;"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> systemctl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> daemon-reload</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> systemctl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> restart</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> seaweedfs</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> systemctl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> enable</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> seaweedfs</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> systemctl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> status</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> seaweedfs</span></span></code></pre>
+<p>看端口：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ss</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -tulnp</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> grep</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> weed</span></span></code></pre>
+<p>不带认证去打 S3 端点，应该返回 AccessDenied。这才是正常的。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">curl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> http://</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">NODE_I</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">P</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">:8333</span></span></code></pre>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="xml"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;?</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">xml</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> version</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"1.0"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> encoding</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"UTF-8"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">?&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">Error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">Code</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;AccessDenied&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">Code</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">Message</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Access Denied.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">Message</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">Resource</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;/&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">Resource</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">Error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+<h2 id="5-用-s3cmd-验证桶">5. 用 s3cmd 验证桶</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> apt</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">sudo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> apt</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -y</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> s3cmd</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">s3cmd</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --version</span></span></code></pre>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>s3cmd version 2.4.0</span></span></code></pre>
+<p>在 <code>s3cmd --configure</code> 里把 Access Key、Secret Key 和 Endpoint 设成 <code>&lt;NODE_IP&gt;:8333</code>，并关掉 HTTPS。配置摘要示例：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>host_base = &lt;NODE_IP&gt;:8333</span></span>
+<span class="line"><span>host_bucket = &lt;NODE_IP&gt;:8333/%(bucket)</span></span>
+<span class="line"><span>use_https = False</span></span></code></pre>
+<p>建桶并上传：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">s3cmd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> mb</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> s3://velero</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">s3cmd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> put</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> test.txt</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> s3://velero/</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">s3cmd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ls</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> s3://velero/</span></span></code></pre>
+<p>目录状态 JSON 里出现 <code>collection":"velero"</code>，说明对象已经进入 Master 拓扑。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">curl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> http://localhost:9333/dir/status</span></span></code></pre>
+<h2 id="6-接入-velero">6. 接入 Velero</h2>
+<p>在 Bastion（或部署机）上先只确认端点能通。返回 <code>AccessDenied</code> 的 XML，说明网络已经通了。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">curl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> http://</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">NODE_I</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">P</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">:8333</span></span></code></pre>
+<p>先备份现有的 BackupStorageLocation 和 Secret，再替换 Secret。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">kubectl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> get</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> backupstoragelocation</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> default</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> velero</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -o</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> yaml</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> backupstoragelocation-backup.yaml</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">kubectl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> get</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> secret</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> velero</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> velero</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -o</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> yaml</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> velero-secret-backup.yaml</span></span></code></pre>
+<aside class="tech-callout tech-callout-impact" role="note"><p class="tech-callout-label"><span data-lang="ko">영향 범위</span><span data-lang="en">Impact</span><span data-lang="ja">影響範囲</span><span data-lang="zh">影响范围</span></p><p>velero 命名空间里的 velero Secret 会被删除并重建。期间新建备份可能失败。</p></aside>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash" data-meta="warn=&quot;删除并重建 velero Secret&quot;"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">kubectl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> delete</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> secret</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> velero</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> velero</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">kubectl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> create</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> secret</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generic</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> velero</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  -n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> velero</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  --from-file=cloud=credentials-velero</span></span></code></pre>
+<p>如果由 Helm 管理，把标签和注解对齐。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">kubectl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> label</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> secret</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> velero</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> velero</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  app.kubernetes.io/instance=velero</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  app.kubernetes.io/managed-by=Helm</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  app.kubernetes.io/name=velero</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  helm.sh/chart=velero-10.0.12</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">kubectl</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> annotate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> secret</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> velero</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> velero</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  meta.helm.sh/release-name=velero</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> \</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  meta.helm.sh/release-namespace=velero</span></span></code></pre>
+<p>BackupStorageLocation 示例：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">spec</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    region</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">us-east-1</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    s3ForcePathStyle</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"true"</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    s3Url</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">http://&lt;NODE_IP&gt;:8333</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  objectStorage</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    bucket</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">velero</span></span></code></pre>
+<p>测试备份：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">velero</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> backup</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> create</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> seaweed-test</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --include-namespaces</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> default</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">velero</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> backup</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> get</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">s3cmd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ls</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> s3://velero/</span></span></code></pre>
+<p>桶下面出现 <code>backups/</code> 和 <code>restores/</code>，存储就接上了。第一次是 <code>PartiallyFailed</code>，改完配置后以 <code>Completed</code> 结束。</p>
+<h2 id="7-认证密钥问题备忘">7. 认证密钥问题备忘</h2>
+<p>我把 MinIO 的默认账号字符串原样写进了 SeaweedFS。实际上 S3 config 没有被进程读进去，<strong>注册的 access key 是 0 个</strong>，Thanos storegateway 等客户端会认证失败并进入 CrashLoopBackOff。</p>
+<p>日志示例：</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>The access key ID you provided does not exist in our records.</span></span>
+<span class="line"><span>InvalidAccessKeyId (V2 signed): attempted key '…' not found.</span></span>
+<span class="line"><span>Available keys: 0, Auth enabled: true</span></span></code></pre>
+<p>要核对的地方：</p>
+<ul>
+<li>Pod 或主机上 S3 config 文件的内容和挂载路径</li>
+<li><code>weed</code> 进程参数里的 <code>-s3.config=…</code> 路径</li>
+<li>客户端（<code>s3cmd</code> 等）是否使用同一把密钥、同一个端点、同一个签名版本</li>
+</ul>
+<p>密钥明明写在 config 里却仍然是 <code>Available keys: 0</code>，多半是文件是空的，或者符号链接、挂载没有指向预期内容。改完 config 之后，把 SeaweedFS（或对应 Pod）重启一次，让进程重新读配置。</p>
+<h3 id="71-在-job-里写入密钥时用-weed-shell不用-curl">7.1 在 Job 里写入密钥时，用 weed shell，不用 curl</h3>
+<p>用 all-in-one 部署到 Kubernetes 时也遇到了同样的现象。初始化 <code>Job</code> 想创建 S3 用户和密钥，SeaweedFS 日志却一直打 <code>attempted key '…' not found. Available keys: 1, Auth enabled: true</code>。在 SeaweedFS Pod 里用 <code>weed shell</code> 写入是成功的，只有 Job 里用 <code>curl</code> 调 S3 网关管理 API（<code>PUT :8333/admin/s3/user</code>）失败。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>weed shell</code> + <code>s3.configure</code></th>
+<th><code>curl</code> → <code>:8333/admin/...</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>路径</td>
+<td>Master（集群配置）一侧的 shell 协议</td>
+<td>S3 网关的 HTTP 管理 API</td>
+</tr>
+<tr>
+<td>就绪条件</td>
+<td>能连上 Master 的时刻</td>
+<td>8333 开着，并不表示 IAM、Filer 等后端已经准备好</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>Job 镜像标签和集群不一致时，行为可能不同</td>
+<td>REST 路径和请求体格式可能随版本变化</td>
+</tr>
+</tbody>
+</table>
+<p>同样是“注册 S3 用户”，调用的服务器和协议不同，就可能只有一边成功。修好用了三处改动。</p>
+<ol>
+<li>Job 里用 <code>weed shell</code> 的 <code>s3.configure</code>，不用 <code>curl</code>。</li>
+<li>把镜像固定成和集群相同的标签（<code>docker.io/chrislusf/seaweedfs:4.05</code>）。避开 <code>latest</code>。</li>
+<li>不要只等 8333。要等到 <code>weed shell -master=...</code> 对应的 Master 端口（通常是 9333）打开。</li>
+</ol>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">apiVersion</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">batch/v1</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">kind</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">Job</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">metadata</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">seaweedfs-init-iam</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">monitoring</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">spec</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  backoffLimit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  template</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    spec</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">      restartPolicy</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">OnFailure</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">      containers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        - </span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">init</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">          image</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">docker.io/chrislusf/seaweedfs:4.05</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">   # 与集群同一版本</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">          command</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            - </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">sh</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            - </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">-c</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            - </span><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8" class="yaml-block-scalar">|</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">              echo "waiting for master..."</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">              until nc -z seaweedfs-all-in-one.monitoring 9333; do sleep 2; done</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">              sleep 5</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">              weed shell -master=seaweedfs-all-in-one.monitoring:9333 &lt;&lt;'EOF'</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">              s3.configure -user=admin -access_key=&lt;CHANGE_ME&gt; -secret_key=&lt;CHANGE_ME&gt; -actions=Read,Write,List,Tagging,Admin -apply</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">              EOF</span></span></code></pre>
+<p>Service 名、命名空间、Master 端口按实际部署填写。访问密钥和 secret 最好从 Secret 注入。</p>
+<h2 id="8-扩到多节点拆开-mastervolumefilers3">8. 扩到多节点：拆开 Master、Volume、Filer、S3</h2>
+<p>到这里为止是单节点，所有角色都在一个 <code>weed server</code> 里。我也试过在 3 台 worker 上用同一套二进制，把 Master、Volume、Filer、S3 Gateway 各自做成 systemd 服务。这个布局是为性能测试（warp）准备的。</p>
+<table>
+<thead>
+<tr>
+<th>服务</th>
+<th>端口</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Master</td>
+<td>9333</td>
+<td>集群元数据和卷分配。3 台做 Raft 选主</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>8080</td>
+<td>存放实际文件数据（chunk）</td>
+</tr>
+<tr>
+<td>Filer</td>
+<td>8888</td>
+<td>文件元数据和 REST API</td>
+</tr>
+<tr>
+<td>S3 Gateway</td>
+<td>8333</td>
+<td>S3 兼容 API（和 Filer 是不同进程）</td>
+</tr>
+</tbody>
+</table>
+<p>每台节点安装相同版本的 <code>weed</code>。每台 Master 只把 <code>-ip</code> 改成自己的地址，<code>-peers</code> 里放全部 3 台。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="ini"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># seaweed-master.service (ExecStart)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/usr/local/bin/weed master \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ip</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&lt;NODE_IP&gt; \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ip.bind</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=0.0.0.0 \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">port</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=9333 \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">mdir</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=/data/seaweedfs/master \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">peers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&lt;NODE1_IP&gt;:9333,&lt;NODE2_IP&gt;:9333,&lt;NODE3_IP&gt;:9333</span></span></code></pre>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">curl</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -s</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> http://</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">NODE1_I</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">P</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">:9333/cluster/status</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> grep</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -A2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> Leader</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># {"IsLeader":true,"Leader":"&lt;NODE1_IP&gt;:9333","Peers":[...]}</span></span></code></pre>
+<p>Volume 用 <code>-mserver</code> 指向 3 台 Master。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="ini"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># seaweed-volume.service (ExecStart)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/usr/local/bin/weed volume \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">mserver</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&lt;NODE1_IP&gt;:9333,&lt;NODE2_IP&gt;:9333,&lt;NODE3_IP&gt;:9333 \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ip</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&lt;NODE_IP&gt; \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ip.bind</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=0.0.0.0 \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">port</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=8080 \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">dir</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=/data/seaweedfs/volume \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">max</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=30000</span></span></code></pre>
+<p>Filer 需要一个存放目录元数据的 store。有的版本不支持 <code>-leveldb2.dir</code>，所以我在 <code>filer.toml</code> 里指定 store。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="toml"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># /etc/seaweedfs/filer.toml</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">filer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">store = </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"leveldb2"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">port = </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8888</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ip = </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"0.0.0.0"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">defaultReplication = </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"000"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">leveldb2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">enabled = </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">dir = </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"/data/seaweedfs/filer/leveldb2"</span></span></code></pre>
+<p>Filer 单元上踩过几处。</p>
+<ul>
+<li>Filer 启动时在 <strong>WorkingDirectory</strong> 里找 <code>filer.toml</code>。文件要同时放在 <code>/etc/seaweedfs/</code> 和 WorkingDirectory（<code>/data/seaweedfs/filer</code>），单元里必须写 <code>WorkingDirectory=</code>。</li>
+<li>我的笔记里写着：<code>[leveldb2]</code> 下面没有 <code>enabled = true</code> 时，Filer 认不出 store，会以 exit 255 退出。</li>
+<li>选项写在同一行。用 <code>\</code> 换行后再把 <code>-s3</code> 单独放一行，systemd 可能给出 <code>Missing '='</code> 警告。</li>
+</ul>
+<p>S3 不是 Filer 的参数，而是单独的进程（<code>weed s3</code>）。默认是 <code>-ip.bind=localhost</code>，所以<strong>必须加上 <code>-ip.bind=0.0.0.0</code></strong>，否则外面连不上 8333。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="ini"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># seaweed-s3.service</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">[Unit]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">After</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=network.target seaweed-filer.service</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">Wants</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=seaweed-filer.service</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">[Service]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ExecStart</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=/usr/local/bin/weed s3 \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">filer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=127.0.0.1:8888 \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">port</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=8333 \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ip.bind</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=0.0.0.0 \</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=/etc/seaweedfs/s3-config.json</span></span></code></pre>
+<p>认证用 <code>s3-config.json</code>（<code>identities</code> 里的 <code>accessKey</code>、<code>secretKey</code>、<code>actions</code>），三台节点内容相同，用 <code>-config</code> 指定。改完文件后重启 <code>seaweed-s3</code>。外部客户端要连进来，每台节点的防火墙都要放开 8333、8888、9333。</p>
+<h2 id="9-放到-kubernetes-里helm-all-in-one">9. 放到 Kubernetes 里：Helm All-in-One</h2>
+<p>我也把 SeaweedFS 放进 Kubernetes，而不是放在虚拟机上，当作 Thanos 和 Loki 的 S3 后端。这是用 SeaweedFS 替换 MinIO 的布局。Chart 是 <code>seaweedfs/seaweedfs</code> 4.0.405，镜像标签是 4.05。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">helm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> repo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> seaweedfs</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> https://chrislusf.github.io/seaweedfs/</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">helm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> repo</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">helm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> pull</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> seaweedfs/seaweedfs</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --version</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 4.0.405</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --untar</span></span></code></pre>
+<p><code>values.yaml</code> 打开 all-in-one 模式和 S3 Gateway，并指定 NodePort 和 RWX 存储。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">global</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  replicationPlacement</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"000"</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">image</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  registry</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"docker.io"</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  repository</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"chrislusf"</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  tag</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"4.05"</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">allInOne</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  enabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  replicas</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  idleTimeout</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">30</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  metricsPort</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">9324</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  extraArgs</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    - </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"-volumeSizeLimitMB=10000"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    - </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"-volume.max=256"</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  updateStrategy</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">Recreate</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  s3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    enabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    port</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8333</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    enableAuth</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    existingConfigSecret</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"seaweedfs-s3-config"</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    createBuckets</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      - </span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">thanos-metrics</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  sftp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    enabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  service</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">NodePort</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    internalTrafficPolicy</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">Cluster</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    nodePorts</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">      filer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">30888</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">      s3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">30333</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  data</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"persistentVolumeClaim"</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    claimName</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">seaweedfs-data-pvc</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    size</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">50Gi</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    storageClass</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&lt;RWX_STORAGE_CLASS&gt;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    accessModes</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ReadWriteMany"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span></code></pre>
+<p>S3 认证放在 <code>seaweedfs-s3-config</code> 这个 Secret 里。格式和前面的 <code>s3.conf</code> 相同。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">apiVersion</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">v1</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">kind</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">Secret</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">metadata</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">seaweedfs-s3-config</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">stringData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  seaweedfs_s3_config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8" class="yaml-block-scalar">|</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    {</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      "identities": [</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">        {</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">          "name": "admin",</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">          "credentials": [</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">            { "accessKey": "&lt;CHANGE_ME&gt;", "secretKey": "&lt;CHANGE_ME&gt;" }</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">          ],</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">          "actions": ["Admin", "Read", "Write"]</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">        }</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      ]</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    }</span></span></code></pre>
+<p>Chart 原样使用有两处不行，所以改了模板。</p>
+<ul>
+<li><strong>去掉建桶 hook。</strong> 把 <code>templates/shared/post-install-bucket-hook.yaml</code> 里三行 <code>helm.sh/hook</code> 注解（<code>post-install,post-upgrade</code>、<code>hook-weight</code>、<code>hook-delete-policy</code>）注释掉。这是为了避免桶被自动删掉。</li>
+<li><strong>指定 NodePort。</strong> 在 <code>templates/all-in-one/all-in-one-service.yml</code> 的 Filer 和 S3 端口上加了 <code>nodePort</code>。值从 <code>allInOne.service.nodePorts.filer</code> 和 <code>.s3</code> 读取。</li>
+</ul>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">- </span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"swfs-filer"</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  port</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {{ </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.Values.filer.port</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }}</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  targetPort</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {{ </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.Values.filer.port</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {{- </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">if eq .Values.allInOne.service.type "NodePort"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }}</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  nodePort</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {{ </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.Values.allInOne.service.nodePorts.filer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {{- </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }}</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  protocol</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">TCP</span></span></code></pre>
+<p>NodePort 通过 HAProxy 做 TCP 代理来访问。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>listen seaweedfs-console</span></span>
+<span class="line"><span>    bind *:30888</span></span>
+<span class="line"><span>    mode tcp</span></span>
+<span class="line"><span>    server master-1 &lt;NODE_IP&gt;:30888 check inter 2000 rise 2 fall 5</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>listen seaweedfs-s3</span></span>
+<span class="line"><span>    bind *:30333</span></span>
+<span class="line"><span>    mode tcp</span></span>
+<span class="line"><span>    server master-1 &lt;NODE_IP&gt;:30333 check inter 2000 rise 2 fall 5</span></span></code></pre>
+<p>客户端一侧的改动在 Thanos 和 Loki。</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Thanos objstoreConfig</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">s3</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  bucket</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">thanos-metrics</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  endpoint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&lt;NODE_IP&gt;:30333</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  access_key</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&lt;CHANGE_ME&gt;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  secret_key</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&lt;CHANGE_ME&gt;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  insecure</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  signature_version2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span></code></pre>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Loki storageConfig</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">storageConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">  aws</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    bucketnames</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">k8s-loki</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    endpoint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">http://seaweedfs-all-in-one.monitoring.svc.cluster.local:8333</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    access_key_id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&lt;CHANGE_ME&gt;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    secret_access_key</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">&lt;CHANGE_ME&gt;</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    insecure</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">    s3forcepathstyle</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span></code></pre>
+<p>把 MinIO 账号字符串原样留下时，Thanos storegateway 会以 <code>The access key ID you provided does not exist in our records.</code> 进入 CrashLoopBackOff。我按上面第 7 节的步骤核对。日志是 <code>Available keys: 0, Auth enabled: true</code>，说明密钥没有注册。用 <code>s3cmd</code> 对同一端点、<code>signature_v2 = True</code> 做一次 <code>ls</code>，马上能看出桶是否可见。Loki Compactor 起不来时，我加了 HAProxy 的 <code>server</code> 行，让 Filer（30888）指向全部 3 台节点。</p>
+<h2 id="10-小结">10. 小结</h2>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>weed server + s3.conf</td>
+<td>8333 上返回 AccessDenied（无认证）</td>
+</tr>
+<tr>
+<td>s3cmd</td>
+<td>创建并上传到 <code>s3://velero</code></td>
+</tr>
+<tr>
+<td>Velero BSL</td>
+<td><code>s3Url</code>、bucket、Secret 一致</td>
+</tr>
+<tr>
+<td>备份</td>
+<td>桶里出现 <code>backups/</code> 对象</td>
+</tr>
+</tbody>
+</table>
+</div><div data-ad-lazy><aside class="ad-slot ad-slot-in-article"><p class="ad-label"><span data-lang="ko">광고</span><span data-lang="en">Ad</span><span data-lang="ja">広告</span><span data-lang="zh">广告</span></p><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-6293646207002542" data-ad-format="auto" data-full-width-responsive="true" data-ad-slot="9413519144"></ins></aside></div><section class="post-end" aria-label="文章结尾"><p class="post-labels"><span class="post-labels-k">标签</span><span class="post-label">SeaweedFS</span><span class="post-label">Velero</span><span class="post-label">S3</span><span class="post-label">Backup</span><span class="post-label">Kubernetes</span></p><nav class="pager" aria-label="其他文章"><a href="/zh/blog/cilium-network-policy-l3-l4-l7/"><span>← 上一篇</span><strong>用 CiliumNetworkPolicy 拦截 L3、L4、L7 流量</strong></a><a class="next" href="/zh/blog/gpu-k8s-05-mig-a100-profile/"><span>下一篇 →</span><strong>在 A100 上启用 MIG：profile 标签、Pod 分配、变更与回收</strong></a></nav></section><section class="comments" data-giscus-root aria-labelledby="comments-heading"><div class="comments-panel"><header class="comments-head"><h2 id="comments-heading">评论</h2><p class="comments-hint">登录 GitHub 后即可发表讨论串回复、@提及和表情回应。</p></header><div class="comments-widget" data-giscus-frame><script src="https://giscus.app/client.js" data-repo="qkrtjswo03/qkrtjswo03.github.io" data-repo-id="R_kgDOVgy-0g" data-category="Announcements" data-category-id="DIC_kwDOVgy-0s4DNxg7" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="transparent_dark" data-lang="zh-CN" data-loading="lazy" crossorigin="anonymous" async></script><script>
+            (function () {
+              if (window.__giscusComments) return;
+              window.__giscusComments = true;
+              // 첫 방문은 위의 client.js 를 브라우저가 실행한다.
+              // ClientRouter 이동 뒤에는 runScripts 가 그 스크립트를 다시 넣는다.
+              // 그래도 iframe 이 없으면(currentScript 가 비는 경우) 같은 속성으로 한 번 더 붙인다.
+              document.addEventListener('astro:page-load', function () {
+                var frame = document.querySelector('[data-giscus-frame]');
+                if (!frame || frame.querySelector('iframe.giscus-frame')) return;
+                var current = frame.querySelector('script[src*="giscus.app/client.js"]');
+                if (!current || current.getAttribute('data-astro-exec') !== '' || current.getAttribute('data-giscus-armed') === '1') return;
+                var fresh = document.createElement('script');
+                var i, attr;
+                for (i = 0; i < current.attributes.length; i++) {
+                  attr = current.attributes[i];
+                  if (attr.name === 'data-astro-exec' || attr.name === 'data-giscus-armed') continue;
+                  fresh.setAttribute(attr.name, attr.value);
+                }
+                fresh.async = true;
+                fresh.setAttribute('data-giscus-armed', '1');
+                current.setAttribute('data-giscus-armed', '1');
+                current.replaceWith(fresh);
+              });
+            })();
+          </script></div></div></section></div></div><aside class="post-side" data-toc-follow data-check="tocfollow-20261112"><button type="button" class="toc-follow-toggle" aria-expanded="false" aria-controls="toc-follow-panel">目录</button><div class="toc-follow-panel" id="toc-follow-panel"><nav class="toc" data-post-toc data-toc-variant="side" aria-label="本页内容"><p>本页内容</p><ol><li><a href="#1-组成" data-toc-link data-toc-slug="1-组成">1. 组成</a></li><li><a href="#2-安装-seaweedfs" data-toc-link data-toc-slug="2-安装-seaweedfs">2. 安装 SeaweedFS</a></li><li class="toc-sub"><a href="#21-软件包" data-toc-link data-toc-slug="21-软件包">2.1 软件包</a></li><li class="toc-sub"><a href="#22-二进制" data-toc-link data-toc-slug="22-二进制">2.2 二进制</a></li><li class="toc-sub"><a href="#23-服务账号和数据目录" data-toc-link data-toc-slug="23-服务账号和数据目录">2.3 服务账号和数据目录</a></li><li><a href="#3-s3-iam-配置" data-toc-link data-toc-slug="3-s3-iam-配置">3. S3 IAM 配置</a></li><li><a href="#4-systemd-服务" data-toc-link data-toc-slug="4-systemd-服务">4. systemd 服务</a></li><li><a href="#5-用-s3cmd-验证桶" data-toc-link data-toc-slug="5-用-s3cmd-验证桶">5. 用 s3cmd 验证桶</a></li><li><a href="#6-接入-velero" data-toc-link data-toc-slug="6-接入-velero">6. 接入 Velero</a></li><li><a href="#7-认证密钥问题备忘" data-toc-link data-toc-slug="7-认证密钥问题备忘">7. 认证密钥问题备忘</a></li><li class="toc-sub"><a href="#71-在-job-里写入密钥时用-weed-shell不用-curl" data-toc-link data-toc-slug="71-在-job-里写入密钥时用-weed-shell不用-curl">7.1 在 Job 里写入密钥时，用 weed shell，不用 curl</a></li><li><a href="#8-扩到多节点拆开-mastervolumefilers3" data-toc-link data-toc-slug="8-扩到多节点拆开-mastervolumefilers3">8. 扩到多节点：拆开 Master、Volume、Filer、S3</a></li><li><a href="#9-放到-kubernetes-里helm-all-in-one" data-toc-link data-toc-slug="9-放到-kubernetes-里helm-all-in-one">9. 放到 Kubernetes 里：Helm All-in-One</a></li><li><a href="#10-小结" data-toc-link data-toc-slug="10-小结">10. 小结</a></li></ol></nav></div><div data-ad-lazy><aside class="ad-slot ad-slot-sidebar"><p class="ad-label"><span data-lang="ko">광고</span><span data-lang="en">Ad</span><span data-lang="ja">広告</span><span data-lang="zh">广告</span></p><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-6293646207002542" data-ad-format="auto" data-full-width-responsive="true" data-ad-slot="6743510815"></ins></aside></div></aside></article><script>
+    (function () {
+      var article = document.querySelector('[data-post-lock-body][data-baked-locked="1"]');
+      if (!article) return;
+      article.setAttribute('hidden', '');
+      if (document.documentElement.getAttribute('data-owner-verified') === '1') return;
+      var prose = article.querySelector('[data-locked-prose]');
+      if (prose) prose.replaceChildren();
+    })();
+  </script><script>
+    // 페이지 너비 토글: 선택은 이 브라우저에만 저장한다. 이동할 때마다 다시 적용한다.
+    (function () {
+      var KEY = 'blog-post-wide';
+      var apply = function () {
+        var wide = false;
+        try { wide = localStorage.getItem(KEY) === '1'; } catch (e) {}
+        document.documentElement.toggleAttribute('data-post-wide', wide);
+        document.querySelectorAll('[data-post-wide]').forEach(function (b) {
+          if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', wide ? 'true' : 'false');
+        });
+      };
+      apply();
+      if (window.__postWideBound) return;
+      window.__postWideBound = true;
+      document.addEventListener('astro:after-swap', apply);
+      document.addEventListener('astro:page-load', apply);
+      document.addEventListener('click', function (event) {
+        var t = event.target;
+        var btn = t && t.closest && t.closest('button[data-post-wide]');
+        if (!btn) return;
+        var next = document.documentElement.hasAttribute('data-post-wide') ? '0' : '1';
+        try { localStorage.setItem(KEY, next); } catch (e) {}
+        apply();
+      });
+    })();
+  </script><!-- sunjae-copy-open --><dialog data-astro-transition-persist="img-zoom" class="img-zoom" id="img-zoom" aria-label="이미지 확대"></dialog><script type="module">var e=()=>{let e=document.getElementById(`img-zoom`);return e instanceof HTMLDialogElement?e:null},t=()=>{let t=e();t&&t.dataset.zoomBound!==`1`&&(t.dataset.zoomBound=`1`,t.addEventListener(`cancel`,e=>{e.preventDefault(),t.open&&t.close()}),t.addEventListener(`close`,()=>{t.querySelector(`img`)?.remove()}))};window.__sunjaeZoom||(window.__sunjaeZoom=!0,document.addEventListener(`click`,t=>{let n=e();if(!n)return;let r=t.target;if(!(r instanceof Element))return;if(n.open){t.preventDefault(),n.close();return}let i=r.closest(`.prose img, .hero img`);if(!(i instanceof HTMLImageElement)||!i.src)return;t.preventDefault(),t.stopPropagation();let a=n.querySelector(`img`);a instanceof HTMLImageElement||(a=document.createElement(`img`),n.appendChild(a));let o=i.getAttribute(`data-original`);a.src=o||i.currentSrc||i.src,a.alt=i.alt||``,n.showModal()})),t(),document.addEventListener(`astro:page-load`,t);</script><script type="module">var e=/^\s*[\$%]\s+/,t=/^\s*[\w.-]+@[\w.~-]+(?::[^\s#$]*)?[#\$]\s+/;function n(n){return e.test(n)||t.test(n)}function r(n){return e.test(n)?n.replace(e,``):t.test(n)?n.replace(t,``):n}function i(e){let t=[];for(let i of e.replace(/\n$/,``).split(`
+`))n(i)&&t.push(r(i));return t.join(`
+`)}function a(e){return e.map(e=>e.replace(/\n$/,``)).join(`
+`)}var o=null,s=e=>{if(!e)return{};let t=e.replaceAll(`&quot;`,`"`).replaceAll(`&#39;`,`'`).replaceAll(`&amp;`,`&`),n={},r=/(\w+)=(?:"([^"]*)"|'([^']*)'|(\S+))/g,i;for(;i=r.exec(t);){let e=i[1],t=i[2]??i[3]??i[4]??``;(e===`title`||e===`cwd`||e===`warn`)&&(n[e]=t)}return n},c=e=>[`bash`,`sh`,`shell`,`zsh`,`console`,`shellsession`].includes(e),l=e=>[`text`,`output`,`log`,`plaintext`].includes(e),u=(e,t)=>{let n=e.querySelector(`code`)??e,r=[...n.querySelectorAll(`.code-line`)],o=r.length?a(r.map(e=>e.textContent||``)):n.textContent||``;return t===`all`?o.replace(/\n$/,``):i(o)},d=(e,t)=>{if(l(t)){e.dataset.codeKind=`output`;return}if(!c(t))return;let r=e.querySelector(`code`);if(!r)return;let i=r.textContent||``;if(!i.split(`
+`).some(e=>n(e))){e.dataset.codeKind=`script`;return}e.dataset.codeKind=`session`,r.innerHTML;let a=i.split(`
+`);a.length&&a[a.length-1]===``&&a.pop(),r.innerHTML=a.map(e=>`<span class="${n(e)?`code-line is-cmd`:`code-line is-out`}">${e.replaceAll(`&`,`&amp;`).replaceAll(`<`,`&lt;`).replaceAll(`>`,`&gt;`)||` `}</span>`).join(``)},f=e=>{if(e.dataset.codeEnhanced===`1`)return;e.dataset.codeEnhanced=`1`;let t=(e.getAttribute(`data-language`)||e.dataset.language||``).toLowerCase(),n=s(e.getAttribute(`data-meta`));d(e,t);let r=document.createElement(`div`);r.className=`code-block`,e.dataset.codeKind&&(r.dataset.codeKind=e.dataset.codeKind),e.parentNode?.insertBefore(r,e),r.appendChild(e);let i=document.createElement(`div`);i.className=`code-head`;let a=document.createElement(`div`);a.className=`code-head-meta`;let o=e.dataset.codeKind||``;if(o===`output`||l(t)){let e=document.createElement(`span`);e.className=`code-pill is-output`,e.textContent=`OUTPUT`,a.appendChild(e)}else if(t){let e=document.createElement(`span`);e.className=`code-pill`,e.textContent=t,a.appendChild(e)}if(n.title){let e=document.createElement(`span`);e.className=`code-title`,e.textContent=n.title,a.appendChild(e)}if(n.cwd){let e=document.createElement(`span`);e.className=`code-cwd`,e.textContent=n.cwd,a.appendChild(e)}if(n.warn){let e=document.createElement(`span`);e.className=`code-warn`,e.textContent=`⚠ ${n.warn}`,a.appendChild(e)}i.appendChild(a);let c=o===`session`?`commands`:`all`,f=document.createElement(`button`);f.type=`button`,f.className=`copy-button`,f.dataset.copy=`1`,f.textContent=c===`commands`?`copy cmds`:`copy`,f.title=c===`commands`?`프롬프트 제외한 명령만 복사`:`전체 복사`,f.addEventListener(`click`,async()=>{try{let t=u(e,c);await navigator.clipboard.writeText(t),f.textContent=`copied`,window.setTimeout(()=>{f.textContent=c===`commands`?`copy cmds`:`copy`},1200)}catch{f.textContent=`fail`,window.setTimeout(()=>{f.textContent=c===`commands`?`copy cmds`:`copy`},1200)}}),i.appendChild(f),r.insertBefore(i,e)},p=()=>{o?.abort(),o=new AbortController,document.querySelectorAll(`.prose pre.astro-code`).forEach(f)};p(),document.addEventListener(`astro:page-load`,p);</script><script type="module" src="/_astro/PostLayout.astro_astro_type_script_index_0_lang.CblaLhR7.js"></script><script type="module">var e=null,t=()=>{let e=document.querySelector(`.post-main .prose`);e&&e.querySelectorAll(`h2[id], h3[id]`).forEach(e=>{if(e.querySelector(`:scope > .heading-anchor`))return;let t=document.createElement(`a`);t.className=`heading-anchor`,t.href=`#${e.id}`,t.textContent=`#`;var n=document.documentElement.lang,r=n===`en`?`Link to this heading`:n===`ja`?`この見出しへのリンク`:n===`zh-Hans`?`此标题的链接`:`이 제목 링크`;t.setAttribute(`aria-label`,r),e.append(t)})},n=()=>{e?.disconnect(),t();let n=document.querySelector(`.post-main .prose`);n&&(e=new MutationObserver(()=>t()),e.observe(n,{childList:!0}))};n(),document.addEventListener(`astro:page-load`,n);</script><script type="module">document.addEventListener(`keydown`,e=>{if(e.key!==`Backspace`||e.metaKey||e.ctrlKey||e.altKey)return;let t=e.target;t instanceof HTMLElement&&([`INPUT`,`TEXTAREA`,`SELECT`].includes(t.tagName)||t.isContentEditable||t.closest(`.term-shell`))||(e.preventDefault(),history.length>1&&history.back())});</script><p class="page-source owner-only" data-page-source-mount hidden></p></main></div><aside data-astro-transition-persist="vim-dock" class="term-dock" id="term-dock" aria-label="终端" data-collapsed="true" data-check="vimauto-20261112-autohide"><div class="term-dock-resize" id="term-dock-resize" role="separator" aria-orientation="horizontal" aria-label="调整终端高度" title="拖动调整高度"></div><div class="term-dock-head"><span class="term-dock-title">$ vim</span><div class="term-dock-actions"><button type="button" class="term-dock-lock" id="term-dock-lock" aria-pressed="false" aria-label="终端未固定" title="保持展开" data-pin-on="终端已固定" data-pin-off="终端未固定" data-pin-title="保持展开" data-pin-title-on="取消固定"><svg class="term-dock-lock-icon term-dock-lock-icon--unlocked" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 11V8a4 4 0 0 1 7.5-1.9"></path><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="16" r="1.2" fill="currentColor"></circle></svg><svg class="term-dock-lock-icon term-dock-lock-icon--locked" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 11V8a4 4 0 0 1 8 0v3"></path><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect><circle cx="12" cy="16" r="1.2" fill="currentColor"></circle></svg><span class="term-dock-lock-label">固定</span></button><span class="owner-only" data-owner-new-post hidden></span><a class="owner-login-quiet" href="#term-login" title="login">login</a><a href="/terminal/">全屏</a></div></div><section class="term-shell term-shell--panel" data-repo="qkrtjswo03/blog-src" data-base="main" data-variant="panel" data-term-index="sunjae-term-hide-locked"><div class="term-titlebar" aria-hidden="true"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-title">sunjae@github — qkrtjswo03/blog-src</span><span class="term-branch" id="term-branch">main</span></div><div class="term-log" id="term-log" role="log" aria-live="polite" tabindex="0"></div><form class="term-line" id="term-form" autocomplete="off"><span class="ps1" aria-hidden="true"><span class="ps1-user">sunjae</span><span class="ps1-at">@</span><span class="ps1-host">github</span><span class="ps1-path" id="term-cwd">:~</span><span class="ps1-sigil">$</span></span><label class="sr-only" for="term-input">명령</label><input id="term-input" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" placeholder="help"></form><div class="term-editor" id="term-editor" hidden><div class="term-editor-bar"><span id="term-editor-path">-</span><span class="term-editor-state" id="term-editor-state"></span></div><textarea id="term-editor-text" spellcheck="false" aria-label="파일 내용"></textarea><div class="term-editor-actions"><button type="button" class="term-btn" id="term-editor-save">임시 저장 (<span id="term-editor-lines">0</span>줄)</button><button type="button" class="term-btn" id="term-editor-commit">커밋</button><button type="button" class="term-btn" id="term-editor-pr">커밋 후 PR</button><button type="button" class="term-btn term-btn-ghost" id="term-editor-cancel">닫기</button></div></div></section><script type="module" src="/_astro/Terminal.astro_astro_type_script_index_0_lang.CWO35x9q.js"></script></aside></div><script type="module" src="/_astro/Header.astro_astro_type_script_index_0_lang.BfwyXe18.js"></script><script type="module" src="/_astro/Header.astro_astro_type_script_index_1_lang.BuPd6-4y.js"></script><script data-ads-client="ca-pub-6293646207002542">
+      (function () {
+        var scriptEl = document.currentScript;
+        var client = scriptEl && scriptEl.getAttribute('data-ads-client');
+        if (!client || window.__sunjaeAdsLoader) return;
+        window.__sunjaeAdsLoader = true;
+        var armed = false;
+        // 스크립트가 status를 찍기 전에 fill()이 다시 돌아도 같은 ins를 두 번 넣지 않는다.
+        var pushed = typeof WeakSet === 'function' ? new WeakSet() : null;
+
+        function alreadyRequested(node) {
+          if (node.getAttribute('data-adsbygoogle-status')) return true;
+          return !!(pushed && pushed.has(node));
+        }
+
+        // 현재 뷰포트에서 안 보이는 슬롯(display:none, hidden, 폭 0)은 요청하지 않는다.
+        // 조상이 display:none 이면 ins 자신의 display는 block으로 남을 수 있어 위로 올라간다.
+        function slotHidden(node) {
+          var el = node;
+          while (el && el.nodeType === 1) {
+            if (el.hasAttribute('hidden')) return true;
+            if (window.getComputedStyle(el).display === 'none') return true;
+            el = el.parentElement;
+          }
+          if (!node.offsetWidth || node.getBoundingClientRect().width <= 0) return true;
+          return false;
+        }
+
+        function fill() {
+          var nodes = document.querySelectorAll('ins.adsbygoogle');
+          for (var i = 0; i < nodes.length; i++) {
+            var node = nodes[i];
+            if (alreadyRequested(node) || slotHidden(node)) continue;
+            // 빈 push는 DOM에서 아직 안 채워진 첫 ins를 채운다. 숨은 .ad-slot-mid가
+            // 그 요청을 가져가므로, 보이는 슬롯만 element로 지정한다.
+            if (pushed) pushed.add(node);
+            try {
+              (window.adsbygoogle = window.adsbygoogle || []).push({ element: node });
+            } catch (e) {}
+          }
+        }
+
+        function existingSiteScript() {
+          return document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]');
+        }
+
+        function whenScriptReady(cb) {
+          var found = existingSiteScript();
+          if (found) {
+            if (window.adsbygoogle || found.getAttribute('data-nscript') === 'done') {
+              cb();
+              return;
+            }
+            var done = false;
+            var once = function () {
+              if (done) return;
+              done = true;
+              cb();
+            };
+            found.addEventListener('load', once);
+            setTimeout(once, 2500);
+            return;
+          }
+          var s = document.createElement('script');
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+          s.onload = cb;
+          document.head.appendChild(s);
+        }
+
+        function arm() {
+          if (armed) {
+            fill();
+            return;
+          }
+          armed = true;
+          whenScriptReady(fill);
+        }
+
+        document.addEventListener('pointerdown', arm, { capture: true, once: true, passive: true });
+        document.addEventListener('keydown', arm, { capture: true, once: true });
+        document.addEventListener('scroll', arm, { capture: true, once: true, passive: true });
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(function () { arm(); }, { timeout: 4000 });
+        } else {
+          setTimeout(arm, 3500);
+        }
+
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              for (var i = 0; i < entries.length; i++) {
+                if (entries[i].isIntersecting) {
+                  arm();
+                  io.disconnect();
+                  break;
+                }
+              }
+            },
+            { rootMargin: '240px 0px', threshold: 0 },
+          );
+          var watch = function () {
+            document.querySelectorAll('ins.adsbygoogle, [data-ad-lazy]').forEach(function (el) {
+              io.observe(el);
+            });
+          };
+          watch();
+          document.addEventListener('astro:page-load', watch);
+        }
+        document.addEventListener('astro:page-load', function () {
+          if (armed) fill();
+        });
+
+        // 1100px 경계에서 중간 광고와 사이드바 광고가 서로 바뀐다. 새로 보이는 슬롯만 한 번 요청한다.
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(min-width: 1100px)');
+          var onViewport = function () {
+            if (armed) fill();
+          };
+          if (mq.addEventListener) mq.addEventListener('change', onViewport);
+          else if (mq.addListener) mq.addListener(onViewport);
+        }
+      })();
+    </script><span data-gc-code="sunjae" hidden></span><script type="module">function e(e,t){let n=`https://${e}.goatcounter.com/counter/`;if(t===`TOTAL`)return`${n}TOTAL.json`;let r=t.trim().replace(/\/+$/,``)||`/`;return`${n}${encodeURIComponent(r)}.json`}var t={};function n(n){let r=document.querySelector(`[data-gc-code]`)?.getAttribute(`data-gc-code`)||``;if(!r)return Promise.resolve(`0`);let i=t[n];if(i)return i;let a=`gc:`+n;try{let e=JSON.parse(sessionStorage.getItem(a)||`null`);if(e&&Date.now()-e.t<3e5)return t[n]=Promise.resolve(e.c)}catch{}let o=e(r,n);return t[n]=fetch(o,{credentials:`omit`,mode:`cors`}).then(e=>e.status===404?`0`:e.ok?e.json().then(e=>e&&e.count!=null?String(e.count):`0`):Promise.reject(0)).then(e=>{try{sessionStorage.setItem(a,JSON.stringify({t:Date.now(),c:e}))}catch{}return e}).catch(()=>`0`)}function r(){document.querySelectorAll(`[data-gc-path]`).forEach(e=>{let t=e.querySelector(`[data-gc-count]`)||e,r=e.getAttribute(`data-gc-path`);r&&n(r).then(n=>{t.textContent=String(n).trim(),e.hidden=!1},()=>{t.textContent=`—`})})}document.readyState===`loading`?document.addEventListener(`DOMContentLoaded`,r):r(),document.addEventListener(`astro:page-load`,r);</script><script type="module" src="/_astro/TouchPrefetch.astro_astro_type_script_index_0_lang.BGJ0Gma2.js"></script></body></html>
